@@ -115,4 +115,9 @@ public class InMemoryPossibleValuesDAO implements PossibleValuesDAO {
     public boolean isIndicatorValid(Long id) {
         throw new RuntimeException("Not Implemented");
     }
+
+    @Override
+    public List<Object[]> getAllThemes() {
+        return new java.util.ArrayList<>();
+    }
 }

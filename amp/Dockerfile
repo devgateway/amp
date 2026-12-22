@@ -193,7 +193,7 @@ RUN --mount=type=cache,target=/root/.npm \
 COPY TEMPLATE/reampv2 .
 RUN npm run build \
     && rm -rf node_modules
-FROM maven:3.8.4-jdk-8 as compile-mvn
+FROM maven:3.9.9-eclipse-temurin-21 as compile-mvn
 WORKDIR /tmp/amp
 # Copy pom.xml first for better Maven caching
 COPY pom.xml .
@@ -233,7 +233,12 @@ RUN --mount=type=cache,target=/root/.m2 \
         && rm -rf target; \
     fi
 
-FROM tomcat:8.5.100-jdk8-temurin-focal
+FROM tomcat:9.0-jdk21-temurin-jammy
+
+# Tomcat 9 dropped the org.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING system property (see setenv.sh);
+# the equivalent is the JspServlet init-param strictQuoteEscaping, which AMP's JSPs need set to false.
+RUN sed -i 's#<servlet-class>org.apache.jasper.servlet.JspServlet</servlet-class>#&\n        <init-param><param-name>strictQuoteEscaping</param-name><param-value>false</param-value></init-param>#' conf/web.xml \
+    && grep -q '<param-name>strictQuoteEscaping</param-name>' conf/web.xml
 
 RUN apt-get update \
     && apt-get install -y apt-transport-https ca-certificates curl gnupg --no-install-recommends \

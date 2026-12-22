@@ -1544,11 +1544,31 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
-                <version>2.3</version>
+                <version>3.4.0</version>
 
                 <configuration>
 
                     <recompressZippedFiles>false</recompressZippedFiles>
+                    <!-- maven-filtering 3.x fails on binaries it is asked to filter (2.3 corrupted them silently).
+                         gif/png/jpg/jpeg/bmp are skipped by default. -->
+                    <nonFilteredFileExtensions>
+                        <nonFilteredFileExtension>db</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>psd</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>ico</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>woff</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>woff2</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>ttf</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>otf</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>eot</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>swf</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>pdf</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>jar</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>zip</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>xls</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>xlsx</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>doc</nonFilteredFileExtension>
+                        <nonFilteredFileExtension>docx</nonFilteredFileExtension>
+                    </nonFilteredFileExtensions>
                     <archive>
                         <manifestEntries>
                             <Specification-Title>${project.name}</Specification-Title>
@@ -1575,6 +1595,15 @@
                             <includes>
                                 <include>**/*</include>
                             </includes>
+                            <!-- Vendored non-UTF-8 (Latin-1/Cyrillic) scripts: maven-filtering 3.x rejects them.
+                                 They hold no ${...} placeholders; the unfiltered warSourceDirectory copy is kept. -->
+                            <excludes>
+                                <exclude>WEB-INF/jsp/calendar/view/dhtmlxScheduler/**</exclude>
+                                <exclude>WEB-INF/jsp/calendar/view/dhtmlxSchedulerNew/**</exclude>
+                                <exclude>WEB-INF/jsp/aim/view/scripts/ajax.js</exclude>
+                                <exclude>WEB-INF/jsp/aim/view/scripts/dhtml-suite-for-applications-without-comments.js</exclude>
+                                <exclude>WEB-INF/jsp/aim/view/scripts/separateFiles/dhtmlSuite-ajax.js</exclude>
+                            </excludes>
                         </resource>
 
                         <resource>
@@ -2375,12 +2404,10 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.8.0</version>
+                    <version>3.13.0</version>
                     <configuration>
-                        <source>1.8</source>
-                        <target>1.8</target>
-                        <compilerArgument>-XDignore.symbol.file</compilerArgument>
-                        <maxmem>1024m</maxmem>
+                        <release>21</release>
+                        <maxmem>2048m</maxmem>
                         <fork>true</fork>
                         <useIncrementalCompilation>false</useIncrementalCompilation>
                     </configuration>

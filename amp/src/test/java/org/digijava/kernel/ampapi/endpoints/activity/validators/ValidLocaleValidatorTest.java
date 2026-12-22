@@ -11,7 +11,7 @@ import org.digijava.kernel.util.SiteUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Matchers;
+import org.mockito.ArgumentMatchers;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
@@ -43,7 +43,7 @@ public class ValidLocaleValidatorTest {
     @BeforeEach
     public void setUp() throws Exception {
         mockedStatic = Mockito.mockStatic(SiteUtils.class);
-        when(SiteUtils.getUserLanguagesCodes(Matchers.any())).thenReturn(LOCALES);
+        when(SiteUtils.getUserLanguagesCodes(ArgumentMatchers.any())).thenReturn(LOCALES);
 
         translatableField = new APIField();
         translatableField.setFieldName(TRANSLATABLE_FIELD);

@@ -14,6 +14,7 @@ import org.digijava.kernel.util.SiteUtils;
 import org.digijava.module.aim.dbentity.AmpReports;
 import org.digijava.module.aim.helper.TeamMember;
 import org.digijava.module.aim.util.TeamUtil;
+import org.mockito.MockMakers;
 import org.mockito.Mockito;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
@@ -202,20 +203,20 @@ public class TLSUtils {
      * (such as jobs)
      */
     public static void populateMockTlsUtils() {
-        HttpServletRequest mockRequest = Mockito.mock(HttpServletRequest.class);
-        HttpSession mockSession = Mockito.mock(HttpSession.class);
+        HttpServletRequest mockRequest = Mockito.mock(HttpServletRequest.class, Mockito.withSettings().mockMaker(MockMakers.SUBCLASS));
+        HttpSession mockSession = Mockito.mock(HttpSession.class, Mockito.withSettings().mockMaker(MockMakers.SUBCLASS));
 
-        ServletContext mockServletContext=Mockito.mock(ServletContext.class);
+        ServletContext mockServletContext=Mockito.mock(ServletContext.class, Mockito.withSettings().mockMaker(MockMakers.SUBCLASS));
 
         Mockito.when(mockRequest.getSession()).thenReturn(mockSession);
         final Map<String, Object> requestAttributes = new ConcurrentHashMap<String, Object>();
 
-        getMockSetter(requestAttributes).when(mockRequest).setAttribute(Mockito.anyString(), Mockito.anyObject());
+        getMockSetter(requestAttributes).when(mockRequest).setAttribute(Mockito.anyString(), Mockito.any());
         getMockGetter(requestAttributes).when(mockRequest).getAttribute(Mockito.anyString());
 
         final Map<String, Object> sessionAttributes = new ConcurrentHashMap<String, Object>();
 
-        getMockSetter(sessionAttributes).when(mockSession).setAttribute(Mockito.anyString(), Mockito.anyObject());
+        getMockSetter(sessionAttributes).when(mockSession).setAttribute(Mockito.anyString(), Mockito.any());
         getMockGetter(sessionAttributes).when(mockSession).getAttribute(Mockito.anyString());
 
 
@@ -224,7 +225,7 @@ public class TLSUtils {
         final Map<String, Object> servletContextAttributes = new ConcurrentHashMap<String, Object>();
 
 
-        getMockSetter(servletContextAttributes).when(mockServletContext).setAttribute(Mockito.anyString(), Mockito.anyObject());
+        getMockSetter(servletContextAttributes).when(mockServletContext).setAttribute(Mockito.anyString(), Mockito.any());
         getMockGetter(servletContextAttributes).when(mockServletContext).getAttribute(Mockito.anyString());
 
 

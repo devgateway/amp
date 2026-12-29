@@ -4,13 +4,13 @@ import org.dgfoundation.amp.visibility.AmpObjectVisibility;
 import org.digijava.module.aim.dbentity.AmpFeaturesVisibility;
 import org.digijava.module.aim.dbentity.AmpFieldsVisibility;
 import org.digijava.module.aim.dbentity.AmpModulesVisibility;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 public class AmpPMObjectVisibilitySearchModelTest {
 
@@ -28,7 +28,7 @@ public class AmpPMObjectVisibilitySearchModelTest {
     public void ignoresMalformedKeys() {
         for (String key : new String[] {null, "", "808", "AmpModulesVisibility-", "AmpModulesVisibility-x",
                 "AmpTemplatesVisibility-808", "-808"}) {
-            assertNull(key, find(Arrays.asList(withId(new AmpModulesVisibility())), key));
+            assertNull(find(Arrays.asList(withId(new AmpModulesVisibility())), key), key);
         }
     }
 

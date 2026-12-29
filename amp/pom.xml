@@ -1003,7 +1003,6 @@
             <version>${wicketVersion}</version>
         </dependency>
         <dependency>
-            <!-- wicket-datetime left Wicket in version 8. WicketStuff keeps it, with the same class names. -->
             <groupId>org.wicketstuff</groupId>
             <artifactId>wicketstuff-datetime-yui</artifactId>
             <version>${wicketVersion}</version>

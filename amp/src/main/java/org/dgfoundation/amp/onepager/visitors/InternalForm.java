@@ -17,7 +17,7 @@ public class InternalForm<T> extends Form<T> implements IFormVisitorParticipant 
     }
 
     public boolean processChildren() {
-        IFormSubmitter submitter = getRootForm().findSubmittingButton();
+        IFormSubmitter submitter = getRootForm().findSubmitter();
         if (submitter == null)
             return false;
         

@@ -39,7 +39,7 @@ implements AmpRequiredComponentContainer{
 
         fy.getChoiceContainer().setOutputMarkupId(true);
         fy.setOutputMarkupId(true);
-        fy.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("onchange"){
+        fy.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("change"){
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 target.add(fy);     

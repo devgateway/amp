@@ -116,8 +116,8 @@ public abstract class AmpFieldPanel<T> extends AmpComponentPanel<T> {
 
     public static String getActionMonitored(Component component) {
         if (component instanceof DateTextField)
-            return "onchange";
-        return "onblur";
+            return "change";
+        return "blur";
     }
 
     /**

@@ -50,7 +50,7 @@ public class AmpEUAmountsComponent<T> extends AmpComponentPanel {
         add(totalAmount);
         
         AmpTextFieldPanel<Double> ibAmount = new AmpTextFieldPanel<Double>("ibAmount", new PropertyModel<Double>(model, "totalECContribIBAmount"), "IB Amount");
-        ibAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onblur") {
+        ibAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("blur") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 calculateTotalAmount(model);
@@ -62,7 +62,7 @@ public class AmpEUAmountsComponent<T> extends AmpComponentPanel {
         add(ibDate);
         
         AmpTextFieldPanel<Double> invAmount = new AmpTextFieldPanel<Double>("invAmount", new PropertyModel<Double>(model, "totalECContribINVAmount"), "INV Amount");
-        invAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onblur") {
+        invAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("blur") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 calculateTotalAmount(model);
@@ -74,7 +74,7 @@ public class AmpEUAmountsComponent<T> extends AmpComponentPanel {
         add(invDate);
         
         AmpTextFieldPanel<Double> centralAmount = new AmpTextFieldPanel<Double>("centralAmount", new PropertyModel<Double>(model, "totalNationalContribCentralAmount"), "Central Amount");
-        centralAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onblur") {
+        centralAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("blur") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 calculateTotalAmount(model);
@@ -86,7 +86,7 @@ public class AmpEUAmountsComponent<T> extends AmpComponentPanel {
         add(centralDate);
         
         AmpTextFieldPanel<Double> ifiAmount = new AmpTextFieldPanel<Double>("ifiAmount", new PropertyModel<Double>(model, "totalNationalContribIFIAmount"), "IFI Amount");
-        ifiAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onblur") {
+        ifiAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("blur") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 calculateTotalAmount(model);
@@ -98,7 +98,7 @@ public class AmpEUAmountsComponent<T> extends AmpComponentPanel {
         add(ifiDate);
         
         AmpTextFieldPanel<Double> regionalAmount = new AmpTextFieldPanel<Double>("regionalAmount", new PropertyModel<Double>(model, "totalNationalContribRegionalAmount"), "Regional Amount");
-        regionalAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onblur") {
+        regionalAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("blur") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 calculateTotalAmount(model);
@@ -110,7 +110,7 @@ public class AmpEUAmountsComponent<T> extends AmpComponentPanel {
         add(regionalDate);
         
         AmpTextFieldPanel<Double> privIbAmount = new AmpTextFieldPanel<Double>("privIbAmount", new PropertyModel<Double>(model, "totalPrivateContribAmount"), "IB Amount");
-        privIbAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onblur") {
+        privIbAmount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("blur") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 calculateTotalAmount(model);

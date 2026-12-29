@@ -78,14 +78,14 @@ public class AmpComponentIdentificationFormTableFeature extends AmpSubsectionFea
         };
         compTypes.setOutputMarkupId(true);
         compTypes.getChoiceContainer().setRequired(true);
-        compTypes.getChoiceContainer().add(new AttributeAppender("style", true, new Model("max-width: 300px"), ";"));
+        compTypes.getChoiceContainer().add(new AttributeAppender("style", new Model("max-width: 300px"), ";"));
         add(compTypes);
         
         final AmpTextFieldPanel<String> name = new AmpTextFieldPanel<String>("name", new PropertyModel<String>(componentModel, "title"), COMPONENT_TITLE);
         name.setTextContainerDefaultMaxSize();
         name.setOutputMarkupId(true);
         name.getTextContainer().setRequired(true);
-        name.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onblur"){
+        name.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("blur"){
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 target.add(componentNameLabel);

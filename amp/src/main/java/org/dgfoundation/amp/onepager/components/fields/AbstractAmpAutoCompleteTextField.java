@@ -161,7 +161,7 @@ AbstractAutoCompleteTextField<CHOICE> implements IAjaxIndicatorAware {
         // add the onchange event to capture when the user types the keyword
         // refresh the self in ajax
         // perform a search using the model given in constructor
-        add(new AjaxFormComponentUpdatingBehavior("onchange") {
+        add(new AjaxFormComponentUpdatingBehavior("change") {
             private static final long serialVersionUID = 42407337969570350L;
 
             @Override
@@ -177,7 +177,7 @@ AbstractAutoCompleteTextField<CHOICE> implements IAjaxIndicatorAware {
         // focused
         // this is used to delete the default text as well as to perform the
         // initial ajax refresh
-        add(new AjaxFormComponentUpdatingBehavior("onfocus") {
+        add(new AjaxFormComponentUpdatingBehavior("focus") {
             private static final long serialVersionUID = -1825633287227536260L;
 
             @Override

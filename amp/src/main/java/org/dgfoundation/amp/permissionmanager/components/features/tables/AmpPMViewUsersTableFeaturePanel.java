@@ -9,7 +9,6 @@ import org.apache.wicket.markup.html.TransparentWebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.PageableListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -53,7 +52,7 @@ public class AmpPMViewUsersTableFeaturePanel extends AmpFormTableFeaturePanel {
 
         Set<TeamMember> col = new TreeSet<TeamMember>(TeamMemberUtil.getAllTeamMembers(model.getObject().getAmpTeamId()));
         final IModel<Set<TeamMember>> setModel = new Model((Serializable) col);
-        AbstractReadOnlyModel<List<TeamMember>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(setModel);
+        IModel<List<TeamMember>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(setModel);
         
         list = new PageableListView<TeamMember>("usersListWorkspace", listModel, 5) {
             private static final long serialVersionUID = 7218457979728871528L;

@@ -11,7 +11,6 @@ import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.behavior.AttributeAppender;
 import org.apache.wicket.markup.html.TransparentWebMarkupContainer;
 import org.apache.wicket.markup.html.form.TextField;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -58,7 +57,7 @@ public class AmpStructuresFormSectionFeature extends
 
         this.structureTypes =   StructuresUtil.getAmpStructureTypes();
 
-        IModel<List<AmpStructure>> listModel = new AbstractReadOnlyModel<List<AmpStructure>>() {
+        IModel<List<AmpStructure>> listModel = new IModel<List<AmpStructure>>() {
             private static final long serialVersionUID = 3706184421459839220L;
 
             @Override
@@ -87,7 +86,7 @@ public class AmpStructuresFormSectionFeature extends
                 if (name.isComponentMultilingual()) {
                     name.getTextContainer().add(new AttributeAppender("style", "margin-bottom:40px;"));
                 }
-                name.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                name.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         target.add(name);
@@ -115,7 +114,7 @@ public class AmpStructuresFormSectionFeature extends
                 longitude.getTextContainer().add(new LatAndLongValidator(-180d, 180d));
 
                 longitude.getTextContainer().add(new AttributeAppender("size", new Model("7px"), ";"));
-                longitude.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                longitude.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         longitude.getTextContainer().setEnabled(!hasCoordinates(structureModel));
@@ -129,7 +128,7 @@ public class AmpStructuresFormSectionFeature extends
                 latitude.setOutputMarkupId(true);
                 latitude.getTextContainer().add(new LatAndLongValidator(-90d, 90d));
                 latitude.getTextContainer().add(new AttributeAppender("size", new Model<>("7px"), ";"));
-                latitude.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                latitude.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         latitude.getTextContainer().setEnabled(!hasCoordinates(structureModel));
@@ -141,7 +140,7 @@ public class AmpStructuresFormSectionFeature extends
                 final AmpTextFieldPanel<String> shape = new AmpTextFieldPanel<String>("shape", new PropertyModel<>(structureModel, "shape"),"Structure Shape", true, true);
                 shape.setOutputMarkupId(true);
                 shape.getTextContainer().add(new AttributeAppender("size", new Model<>("7px"), ";"));
-                shape.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                shape.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         target.add(shape);
@@ -224,7 +223,7 @@ public class AmpStructuresFormSectionFeature extends
 
                 final TextField<String> coords = new TextField<String>("coords",
                         new PropertyModel<String>(structureModel, "coords"));
-                coords.add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                coords.add(new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         if (coords.getDefaultModelObject() != null) {
@@ -252,7 +251,7 @@ public class AmpStructuresFormSectionFeature extends
                 final TextField<String> tempId = new TextField<String>("tempId",
                         new PropertyModel<String>(structureModel, "tempId"));
                 tempId.setOutputMarkupId(true);
-                tempId.add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                tempId.add(new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         target.add(tempId);
@@ -263,7 +262,7 @@ public class AmpStructuresFormSectionFeature extends
                 final TextField<String> structureColorId = new TextField<String>("structureColorId",
                         new PropertyModel<String>(structureModel, "structureColorId"));
                 structureColorId.setOutputMarkupId(true);
-                structureColorId.add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                structureColorId.add(new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         AmpStructure structure = structureModel.getObject();

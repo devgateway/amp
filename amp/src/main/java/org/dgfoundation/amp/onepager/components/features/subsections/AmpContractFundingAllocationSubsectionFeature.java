@@ -4,7 +4,6 @@
 package org.dgfoundation.amp.onepager.components.features.subsections;
 
 import org.apache.log4j.Logger;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.components.AmpEUAmountsComponent;
@@ -33,7 +32,7 @@ public class AmpContractFundingAllocationSubsectionFeature extends
         AmpTextFieldPanel<Double> totalValue = new AmpTextFieldPanel<Double>("totalValue", new PropertyModel<Double>(model, "contractTotalValue"), "Contract Total Value");
         add(totalValue);
         
-        AbstractReadOnlyModel<List<AmpCurrency>> currencyList = new AbstractReadOnlyModel<List<AmpCurrency>>() {
+        IModel<List<AmpCurrency>> currencyList = new IModel<List<AmpCurrency>>() {
             @Override
             public List<AmpCurrency> getObject() {
                 return (List<AmpCurrency>) CurrencyUtil.getActiveAmpCurrencyByCode();

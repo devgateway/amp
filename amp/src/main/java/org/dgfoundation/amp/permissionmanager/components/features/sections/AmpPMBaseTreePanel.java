@@ -5,9 +5,9 @@ package org.dgfoundation.amp.permissionmanager.components.features.sections;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
-import org.apache.wicket.extensions.markup.html.tree.AbstractTree;
 import org.apache.wicket.model.IModel;
 import org.dgfoundation.amp.onepager.components.AmpComponentPanel;
+import org.dgfoundation.amp.permissionmanager.components.features.models.AmpPMCheckBoxTree;
 
 import javax.swing.tree.TreeModel;
 
@@ -31,8 +31,8 @@ public abstract class AmpPMBaseTreePanel extends AmpComponentPanel {
                 @Override
                 public void onClick(AjaxRequestTarget target)
                 {
-                    getTree().getTreeState().expandAll();
-                    getTree().updateTree(target);
+                    getTree().expandAll();
+                    target.add(getTree());
                 }
             });
 
@@ -41,8 +41,8 @@ public abstract class AmpPMBaseTreePanel extends AmpComponentPanel {
                 @Override
                 public void onClick(AjaxRequestTarget target)
                 {
-                    getTree().getTreeState().collapseAll();
-                    getTree().updateTree(target);
+                    getTree().collapseAll();
+                    target.add(getTree());
                 }
             });
     }
@@ -57,7 +57,7 @@ public abstract class AmpPMBaseTreePanel extends AmpComponentPanel {
     }
     
     
-    protected abstract AbstractTree getTree();
+    protected abstract AmpPMCheckBoxTree getTree();
 
     
 }

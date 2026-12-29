@@ -90,7 +90,8 @@ public abstract class AmpButtonField extends AmpFieldPanel<Void> {
             private static final long serialVersionUID = -5699378405978605979L;
 
             @Override
-            protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
+            protected void onSubmit(AjaxRequestTarget target) {
+                Form<?> form = getForm();
                 AmpButtonField.this.onSubmit(target, form);
             }
             @Override
@@ -101,7 +102,8 @@ public abstract class AmpButtonField extends AmpFieldPanel<Void> {
                 AmpButtonField.this.updateAjaxAttributes(attributes);
             }
             @Override
-            protected void onError(final AjaxRequestTarget target, Form<?> form) {
+            protected void onError(final AjaxRequestTarget target) {
+                Form<?> form = getForm();
                 AmpButtonField.this.onError(target, form);
 
                 // visit form children and add to the ajax request the invalid

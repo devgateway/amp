@@ -5,14 +5,13 @@ import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.head.OnLoadHeaderItem;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.protocol.http.servlet.ServletWebRequest;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
 import org.apache.wicket.util.lang.Bytes;
-import org.apache.wicket.util.upload.FileItem;
+import org.apache.commons.fileupload.FileItem;
 import org.dgfoundation.amp.onepager.translation.TranslatorUtil;
 import org.dgfoundation.amp.onepager.util.JavaScriptTemplateResourceReference;
 import org.digijava.kernel.translator.TranslatorWorker;
@@ -64,11 +63,11 @@ public class FileUploadBehavior extends Behavior {
 //        response.render(JavaScriptHeaderItem.forReference(
 //                new JavaScriptResourceReference(FileUploadBehavior.class, "jquery.fileupload-ui.js")));
         response.render(JavaScriptHeaderItem.forReference(
-                new JavaScriptResourceReference(FileUploadBehavior.class, "jquery.ui.widget.js"), System.currentTimeMillis() +"a", true));
+                new JavaScriptResourceReference(FileUploadBehavior.class, "jquery.ui.widget.js"), null, System.currentTimeMillis() +"a").setDefer(true));
         response.render(JavaScriptHeaderItem.forReference(
-                new JavaScriptResourceReference(FileUploadBehavior.class, "jquery.iframe-transport.js"), System.currentTimeMillis() +"b", true));
+                new JavaScriptResourceReference(FileUploadBehavior.class, "jquery.iframe-transport.js"), null, System.currentTimeMillis() +"b").setDefer(true));
         response.render(JavaScriptHeaderItem.forReference(
-                new JavaScriptResourceReference(FileUploadBehavior.class, "jquery.fileupload.js"), System.currentTimeMillis() +"c", true));
+                new JavaScriptResourceReference(FileUploadBehavior.class, "jquery.fileupload.js"), null, System.currentTimeMillis() +"c").setDefer(true));
 
         String uploadUrl = RequestCycle.get().getUrlRenderer().renderFullUrl(
                 Url.parse(component.urlFor(new FileUploadResourceReference(activityId, fileItemModel), null).toString()));
@@ -88,14 +87,14 @@ public class FileUploadBehavior extends Behavior {
         variables.put("uploadMaxFileSize", Long.toString(Bytes.megabytes(Long.parseLong(maxFileSizeGS)).bytes()));
         variables.put("uploadNoFileLabel", TranslatorWorker.translateText("No file chosen"));
 
-        IModel<Map<String, Object>> variablesModel = new AbstractReadOnlyModel<Map<String, Object>>() {
+        IModel<Map<String, Object>> variablesModel = new IModel<Map<String, Object>>() {
             @Override
             public Map<String, Object> getObject() {
                 return variables;
             }
         };
         response.render(JavaScriptHeaderItem.forReference(
-                new JavaScriptTemplateResourceReference(FileUploadBehavior.class, "FileUploadBehavior.js", variablesModel), String.valueOf(System.currentTimeMillis()), true));
+                new JavaScriptTemplateResourceReference(FileUploadBehavior.class, "FileUploadBehavior.js", variablesModel), null, String.valueOf(System.currentTimeMillis())).setDefer(true));
         response.render(OnLoadHeaderItem.forScript("setupFileUpload('#" + markupId + "', '" + uploadUrl + "', '" + PARAM_NAME + "');"));
     }
 

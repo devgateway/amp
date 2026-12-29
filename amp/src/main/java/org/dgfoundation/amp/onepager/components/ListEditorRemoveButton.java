@@ -1,5 +1,6 @@
 package org.dgfoundation.amp.onepager.components;
 
+import org.dgfoundation.amp.onepager.OnePagerUtil;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 
 public class ListEditorRemoveButton extends ListEditorButton {
@@ -16,7 +17,7 @@ public class ListEditorRemoveButton extends ListEditorButton {
         int idx = getItem().getIndex();
         
         for (int i = idx + 1; i < getItem().getParent().size(); i++){
-            ListItem< ? > item = (ListItem< ? >)getItem().getParent().get(i);
+            ListItem< ? > item = (ListItem< ? >)OnePagerUtil.childAt(getItem().getParent(), i);
             item.setIndex(item.getIndex() - 1);
         }
  

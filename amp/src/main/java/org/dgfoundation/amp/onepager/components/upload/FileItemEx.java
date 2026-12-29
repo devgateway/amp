@@ -1,11 +1,22 @@
 package org.dgfoundation.amp.onepager.components.upload;
 
+import org.apache.commons.fileupload.FileItemHeaders;
 import org.apache.wicket.util.lang.Bytes;
-import org.apache.wicket.util.upload.FileItem;
+import org.apache.commons.fileupload.FileItem;
 
 import java.io.*;
 
 public class FileItemEx implements FileItem {
+
+    @Override
+    public FileItemHeaders getHeaders() {
+        return null;
+    }
+
+    @Override
+    public void setHeaders(FileItemHeaders headers) {
+    }
+
     private static final long serialVersionUID = 1L;
     
     private String contentType;

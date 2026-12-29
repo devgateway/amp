@@ -11,7 +11,6 @@ import org.apache.wicket.markup.html.link.ExternalLink;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -68,7 +67,7 @@ public class AmpResourcesFormTableFeature extends AmpFormTableFeaturePanel<AmpAc
         if (am.getObject().getActivityDocuments() == null)
             am.getObject().setActivityDocuments(new HashSet<AmpActivityDocument>());
 
-        IModel<List<TemporaryActivityDocument>> listModel = new AbstractReadOnlyModel<List<TemporaryActivityDocument>>() {
+        IModel<List<TemporaryActivityDocument>> listModel = new IModel<List<TemporaryActivityDocument>>() {
 
             private transient List<TemporaryActivityDocument> existingTmpDocs = getExistingObject();
 
@@ -217,7 +216,7 @@ public class AmpResourcesFormTableFeature extends AmpFormTableFeaturePanel<AmpAc
                     drs = new DownloadResourceStream(new PersistentObjectModel<>
                             (item.getModelObject().getExistingDocument()), item.getModelObject().getFileName());
                 else
-                    drs = new DownloadResourceStream(item.getModelObject().getFile(), item.getModelObject().getFileName());
+                    drs = new DownloadResourceStream(item.getModelObject(), item.getModelObject().getFileName());
 
                 String webLink = item.getModelObject().getWebLink();
 

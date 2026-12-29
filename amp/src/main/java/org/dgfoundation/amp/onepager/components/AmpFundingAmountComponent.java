@@ -13,7 +13,6 @@ import org.apache.wicket.extensions.markup.html.form.select.IOptionRenderer;
 import org.apache.wicket.extensions.markup.html.form.select.SelectOption;
 import org.apache.wicket.markup.html.form.ChoiceRenderer;
 import org.apache.wicket.markup.html.panel.Panel;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -48,7 +47,7 @@ public class AmpFundingAmountComponent<T> extends Panel {
     Boolean isMTEFProjection;
     private AmpStyledSelectFieldPanel<AmpCurrency> currency;
     private Component date;
-    private final IModel<List<KeyValue>> mtefYearsChoices = new AbstractReadOnlyModel<List<KeyValue>>() {
+    private final IModel<List<KeyValue>> mtefYearsChoices = new IModel<List<KeyValue>>() {
         private List<KeyValue> list = null;
         @Override
         public List<KeyValue> getObject() {
@@ -147,7 +146,7 @@ public class AmpFundingAmountComponent<T> extends Panel {
             activeCurrencies.sort(Comparator.comparing(AmpCurrency::getCurrencyCode));
         }
 
-        AbstractReadOnlyModel<List<AmpCurrency>> currencyList = new AbstractReadOnlyModel<List<AmpCurrency>>() {
+        IModel<List<AmpCurrency>> currencyList = new IModel<List<AmpCurrency>>() {
             @Override
             public List<AmpCurrency> getObject() {
                 return activeCurrencies;
@@ -276,7 +275,7 @@ public class AmpFundingAmountComponent<T> extends Panel {
     public void setAmountValidator(final AmpCollectionValidatorField validationHiddenField){
         validationFields.add(validationHiddenField);
         /*
-        amount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onblur") {
+        amount.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("blur") {
             @Override
             protected void onUpdate(final AjaxRequestTarget target) {
                 AmpComponentPanel parentPanel = findParent(AmpFundingItemFeaturePanel.class);

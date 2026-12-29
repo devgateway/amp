@@ -9,7 +9,6 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.list.PageableListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -70,7 +69,7 @@ public class AmpPMViewAssignedPermissionTable extends AmpComponentPanel {
         super(id, permContentModel, fmName);
         // TODO Auto-generated constructor stub
         
-        AbstractReadOnlyModel<List<AmpPMPermContentBean>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(permContentModel);
+        IModel<List<AmpPMPermContentBean>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(permContentModel);
 
         list = new PageableListView<AmpPMPermContentBean>("permContentList", listModel, 15) {
             

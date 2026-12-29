@@ -4,7 +4,6 @@
 package org.dgfoundation.amp.onepager.models;
 
 import org.apache.wicket.markup.html.form.AbstractChoice;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.digijava.module.aim.dbentity.AmpActivityVersion;
 import org.digijava.module.aim.dbentity.AmpOrgRole;
@@ -20,7 +19,7 @@ import java.util.TreeSet;
 /**
  * @author mihai read the list of organizations from related organizations page, and create a unique set with the orgs chosen
  */
-public class AmpRelatedOrgsModel extends AbstractReadOnlyModel<List<AmpOrganisation>> {
+public class AmpRelatedOrgsModel implements IModel<List<AmpOrganisation>> {
 
     private IModel<AmpActivityVersion> am;
     private AbstractChoice<?, AmpRole> roleChoiceContainer;

@@ -13,7 +13,6 @@ import org.apache.wicket.event.Broadcast;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.components.features.items.AmpContactDetailFeaturePanel;
@@ -66,7 +65,7 @@ public class AmpContactsFromTableFeature extends AmpFormTableFeaturePanel<AmpAct
         if (setModel.getObject() == null) {
             setModel.setObject(new HashSet<AmpActivityContact>());
         }
-        final IModel<List<AmpActivityContact>> listModel = new AbstractReadOnlyModel<List<AmpActivityContact>>() {
+        final IModel<List<AmpActivityContact>> listModel = new IModel<List<AmpActivityContact>>() {
 
             private static final long serialVersionUID = 3706184421459839210L;
 
@@ -143,7 +142,7 @@ public class AmpContactsFromTableFeature extends AmpFormTableFeaturePanel<AmpAct
                                     CategoryConstants.CONTACT_TITLE_KEY,
                                     new PropertyModel<AmpCategoryValue>(contactModel, "title"),
                                     CategoryConstants.CONTACT_TITLE_NAME, true, true, false);
-                    contactTitle.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                    contactTitle.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                         @Override
                         protected void onUpdate(AjaxRequestTarget target) {
                             send(getPage(), Broadcast.BREADTH,
@@ -155,7 +154,7 @@ public class AmpContactsFromTableFeature extends AmpFormTableFeaturePanel<AmpAct
 
 
                     final AmpTextFieldPanel<String> name=new AmpTextFieldPanel<String>("name",new PropertyModel<String>(actContact.getContact(),"name"),"contact first name",false,true);
-                    name.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                    name.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                         @Override
                         protected void onUpdate(AjaxRequestTarget target) {
                             send(getPage(), Broadcast.BREADTH,
@@ -171,7 +170,7 @@ public class AmpContactsFromTableFeature extends AmpFormTableFeaturePanel<AmpAct
                     lastname.getTextContainer().setRequired(true);
                     lastname.getTextContainer().add(new AttributeModifier("size", "50"));
                     lastname.setTextContainerDefaultMaxSize();
-                    lastname.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                    lastname.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                         @Override
                         protected void onUpdate(AjaxRequestTarget target) {
                             send(getPage(), Broadcast.BREADTH,
@@ -187,7 +186,7 @@ public class AmpContactsFromTableFeature extends AmpFormTableFeaturePanel<AmpAct
                     final AmpTextFieldPanel<String> function=new  AmpTextFieldPanel<String>("function",new PropertyModel<String>(contactModel,"function"),"contact function",false);
                     function.setTextContainerDefaultMaxSize();
                     function.getTextContainer().add(new AttributeModifier("size", "50"));
-                    function.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                    function.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                         @Override
                         protected void onUpdate(AjaxRequestTarget target) {
                             send(getPage(), Broadcast.BREADTH,
@@ -199,7 +198,7 @@ public class AmpContactsFromTableFeature extends AmpFormTableFeaturePanel<AmpAct
                     final AmpTextFieldPanel<String> organisationName=new  AmpTextFieldPanel<String>("organisationName",new PropertyModel<String>(contactModel,"organisationName"),"organisationName",false);
                     organisationName.setTextContainerDefaultMaxSize();
                     organisationName.getTextContainer().add(new AttributeModifier("size", "50"));
-                    organisationName.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                    organisationName.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                         @Override
                         protected void onUpdate(AjaxRequestTarget target) {
                             send(getPage(), Broadcast.BREADTH,
@@ -220,7 +219,7 @@ public class AmpContactsFromTableFeature extends AmpFormTableFeaturePanel<AmpAct
                     item.add(detailFax);
 
                     final AmpTextAreaFieldPanel office = new AmpTextAreaFieldPanel("officeaddress",new PropertyModel<String>(contactModel,"officeaddress"),"contact office address",false, false, true);
-                    office.getTextAreaContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                    office.getTextAreaContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                         @Override
                         protected void onUpdate(AjaxRequestTarget target) {
                             send(getPage(), Broadcast.BREADTH,

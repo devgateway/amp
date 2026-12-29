@@ -4,6 +4,7 @@
  */
 package org.dgfoundation.amp.onepager.components.fields;
 
+import org.dgfoundation.amp.onepager.converters.FormattedDoubleConverter;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.form.FormComponent;
@@ -64,11 +65,10 @@ public class AmpPercentageTextField extends AmpTextFieldPanel<Double> {
     }
     
     public IConverter getInternalConverter(java.lang.Class<?> type) {
-        DoubleConverter converter = (DoubleConverter) DoubleConverter.INSTANCE;
         NumberFormat formatter = FormatHelper.getPercentageDefaultFormat(true);
         
 //      formatter.setMinimumFractionDigits(0);
-        converter.setNumberFormat(getLocale(), formatter);
+        DoubleConverter converter = new FormattedDoubleConverter(formatter);
         return converter; 
     }
 

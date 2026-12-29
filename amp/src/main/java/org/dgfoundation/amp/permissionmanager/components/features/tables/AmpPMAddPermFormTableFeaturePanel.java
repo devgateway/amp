@@ -9,7 +9,6 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.CheckBox;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -30,7 +29,7 @@ public class AmpPMAddPermFormTableFeaturePanel extends AmpFormTableFeaturePanel 
 
     public AmpPMAddPermFormTableFeaturePanel(String id,final IModel<Set<AmpPMReadEditWrapper>> gatesSetModel, String fmName, boolean hideLeadingNewLine) {
         super(id, gatesSetModel, fmName, hideLeadingNewLine);
-        AbstractReadOnlyModel<List<AmpPMReadEditWrapper>> gatesListReadOnlyModel = OnePagerUtil.getReadOnlyListModelFromSetModel(gatesSetModel);
+        IModel<List<AmpPMReadEditWrapper>> gatesListReadOnlyModel = OnePagerUtil.getReadOnlyListModelFromSetModel(gatesSetModel);
         
         
         list = new ListView<AmpPMReadEditWrapper>("permGatesList", gatesListReadOnlyModel) {

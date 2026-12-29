@@ -129,15 +129,25 @@ public class ActivityGatekeeper {
         try
         {
             TeamMember teamMember = (TeamMember) TLSUtils.getRequest().getSession().getAttribute(Constants.CURRENT_MEMBER);
-            if (teamMember == null)
+            if (teamMember == null) {
+                logger.warn("Activity " + activityId + " can't be edited: no team member in the session");
                 return false;
+            }
 
-            if("Management".equalsIgnoreCase(teamMember.getTeamAccessType()))
+            if ("Management".equalsIgnoreCase(teamMember.getTeamAccessType())) {
+                logger.warn("Activity " + activityId + " can't be edited: workspace " + teamMember.getTeamId()
+                        + " is a management workspace");
                 return false;
+            }
             
             long ampActivityId = Long.parseLong(activityId);
 
-            return WorkspaceFilter.isActivityWithinWorkspace(ampActivityId);
+            boolean withinWorkspace = WorkspaceFilter.isActivityWithinWorkspace(ampActivityId);
+            if (!withinWorkspace) {
+                logger.warn("Activity " + activityId + " can't be edited: it is not in workspace "
+                        + teamMember.getTeamId());
+            }
+            return withinWorkspace;
 
         }
         catch(NumberFormatException ex)

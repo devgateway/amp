@@ -22,7 +22,7 @@ public abstract class FilteredListModel<T> extends LoadableDetachableModel<List<
     }
 
     public FilteredListModel(List<? extends T> inner) {
-        this.list = Model.ofList(inner);
+        this.list = (IModel) Model.ofList(inner);
     }
 
     @Override

@@ -9,7 +9,6 @@ import org.apache.wicket.event.Broadcast;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -73,7 +72,7 @@ public class AmpContactOrganizationFeaturePanel extends AmpFeaturePanel<AmpConta
             setModel.setObject(new HashSet<AmpOrganisationContact>());
         }
         
-        AbstractReadOnlyModel<List<AmpOrganisationContact>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(setModel);
+        IModel<List<AmpOrganisationContact>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(setModel);
         idsList = new ListView<AmpOrganisationContact>("listOrgs", listModel) {
             private static final long serialVersionUID = 1L;
 

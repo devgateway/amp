@@ -15,7 +15,6 @@ import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.TextField;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.IRequestParameters;
@@ -274,7 +273,7 @@ public abstract class AmpAutocompleteFieldPanel<CHOICE> extends
                 response.render(JavaScriptHeaderItem.forReference(new PackageResourceReference(
                         AmpAutocompleteFieldPanel.class,
                         "AmpAutocompleteCommonScripts.js")));
-                IModel<Map<String, Object>> variablesModel = new AbstractReadOnlyModel<Map<String, Object>>() {
+                IModel<Map<String, Object>> variablesModel = new IModel<Map<String, Object>>() {
                     public Map<String, Object> getObject() {
                         Map<String, Object> variables = new HashMap<>(2);
                         variables.put("noResults", Strings.toEscapedUnicode(TranslatorUtil.getTranslation("No results found")));
@@ -311,31 +310,8 @@ public abstract class AmpAutocompleteFieldPanel<CHOICE> extends
             @Override
             protected void respond(final AjaxRequestTarget target) {
                 String selectedString = getRequestCycle().getRequest().getRequestParameters().getParameterValue("selectedString").toString();
-                CHOICE choice = null;
-                if (objClass.isAssignableFrom(NodeWrapper.class)) {
-                    //we need to treat Jackrabbit Node differently
-                    String objId = selectedString;
-                    //get all choices
-                    Collection<CHOICE> choices = getChoices(null);
-                    for (CHOICE ch : choices) {
-                        NodeWrapper nw = (NodeWrapper) ch;
-                        String uuid = null;
-                        try {
-                            uuid = nw.getNode().getIdentifier();
-                        } catch (RepositoryException e) {
-                            logger.error("Can't get uuid for node: ", e);
-                            break;
-                        }
-                        if (objId.equals(uuid)) {
-                            choice = ch;
-                            break;
-                        }
-                    }
-                } else {
-                    Long objId = Long.parseLong(selectedString);
-                    // hide loading icon:
-                    choice = getSelectedChoice(objId);
-                }
+                CHOICE choice = findChoice(selectedString);
+                // hide loading icon:
                 target.appendJavaScript("$('#" + indicator.getMarkupId() + "').hide();");
                 onSelect(target, choice);
             }
@@ -508,6 +484,39 @@ public abstract class AmpAutocompleteFieldPanel<CHOICE> extends
                  IllegalAccessException | InvocationTargetException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    /**
+     * Finds the choice picked by the user.
+     *
+     * @param selectedString what {@link #getChoiceId(Object)} returned for that choice
+     */
+    protected CHOICE findChoice(String selectedString) {
+        CHOICE choice = null;
+        if (objClass.isAssignableFrom(NodeWrapper.class)) {
+            //we need to treat Jackrabbit Node differently
+            String objId = selectedString;
+            //get all choices
+            Collection<CHOICE> choices = getChoices(null);
+            for (CHOICE ch : choices) {
+                NodeWrapper nw = (NodeWrapper) ch;
+                String uuid = null;
+                try {
+                    uuid = nw.getNode().getIdentifier();
+                } catch (RepositoryException e) {
+                    logger.error("Can't get uuid for node: ", e);
+                    break;
+                }
+                if (objId.equals(uuid)) {
+                    choice = ch;
+                    break;
+                }
+            }
+        } else {
+            Long objId = Long.parseLong(selectedString);
+            choice = getSelectedChoice(objId);
+        }
+        return choice;
     }
 
     /**

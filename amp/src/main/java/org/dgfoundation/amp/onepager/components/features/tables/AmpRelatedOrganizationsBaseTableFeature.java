@@ -13,7 +13,6 @@ import org.apache.wicket.markup.html.TransparentWebMarkupContainer;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -185,7 +184,7 @@ public class AmpRelatedOrganizationsBaseTableFeature extends AmpFormTableFeature
         
         final AmpRole specificRole = DbUtil.getAmpRole(roleName);
 
-        listModel = new AbstractReadOnlyModel<List<AmpOrgRole>>() {
+        listModel = new IModel<List<AmpOrgRole>>() {
             private static final long serialVersionUID = 3706184421459839210L;
 
             @Override

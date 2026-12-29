@@ -29,7 +29,6 @@ import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.panel.FeedbackPanel;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -274,7 +273,7 @@ public class AmpActivityFormFeature extends AmpFeaturePanel<AmpActivityVersion> 
      * @throws Exception
      */
     public AmpActivityFormFeature(String id, final IModel<AmpActivityVersion> am,
-            String fmName, final boolean newActivity, AbstractReadOnlyModel<List<AmpComponentPanel>> listModel) throws Exception {
+            String fmName, final boolean newActivity, IModel<List<AmpComponentPanel>> listModel) throws Exception {
         super(id, am, fmName, true);
 
         this.enabledFmButton.setVisible(false);
@@ -323,7 +322,7 @@ public class AmpActivityFormFeature extends AmpFeaturePanel<AmpActivityVersion> 
 
         final Model<HashMap<String,HashMap<String,String>>> saveWarningsModel =
                 new Model<HashMap<String, HashMap<String, String>>>(new HashMap<String, HashMap<String, String>>());
-        AbstractReadOnlyModel<List<String>> saveWarningsListModel = new AbstractReadOnlyModel<List<String>>() {
+        IModel<List<String>> saveWarningsListModel = new IModel<List<String>>() {
             @Override
             public List<String> getObject() {
                 return new ArrayList<String>(saveWarningsModel.getObject().keySet());
@@ -339,7 +338,7 @@ public class AmpActivityFormFeature extends AmpFeaturePanel<AmpActivityVersion> 
                 final HashMap<String, String> warnList = saveWarningsModel.getObject().get(warning);
                 item.add(new Label("warnName", warning));
 
-                AbstractReadOnlyModel<List<String>> keyModel = new AbstractReadOnlyModel<List<String>>() {
+                IModel<List<String>> keyModel = new IModel<List<String>>() {
                     @Override
                     public List<String> getObject() {
                         return new ArrayList<String>(warnList.keySet());
@@ -1187,7 +1186,7 @@ public class AmpActivityFormFeature extends AmpFeaturePanel<AmpActivityVersion> 
         }
     }
 
-    private void quickMenu(IModel<AmpActivityVersion> am, AbstractReadOnlyModel<List<AmpComponentPanel>> listModel) {
+    private void quickMenu(IModel<AmpActivityVersion> am, IModel<List<AmpComponentPanel>> listModel) {
         ListView<AmpComponentPanel> list = new ListView<AmpComponentPanel>("quickList", listModel) {
             private static final long serialVersionUID = 7218457979728871528L;
             @Override

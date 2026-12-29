@@ -4,7 +4,7 @@
  */
 package org.dgfoundation.amp.onepager.models;
 
-import org.apache.wicket.markup.html.form.IChoiceRenderer;
+import org.apache.wicket.markup.html.form.ChoiceRenderer;
 import org.dgfoundation.amp.ar.MetaInfo;
 import org.dgfoundation.amp.onepager.translation.TranslatorUtil;
 
@@ -16,8 +16,8 @@ import org.dgfoundation.amp.onepager.translation.TranslatorUtil;
  * @see MetaInfo
  * @author mpostelnicu@dgateway.org since Nov 12, 2010
  */
-public class AmpMetaInfoRenderer<T extends Comparable<? super T>> implements
-        IChoiceRenderer<MetaInfo<T>> {
+public class AmpMetaInfoRenderer<T extends Comparable<? super T>> extends
+        ChoiceRenderer<MetaInfo<T>> {
 
     /**
      * 

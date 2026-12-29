@@ -279,7 +279,7 @@ implements AmpRequiredComponentContainer{
         boolean isLoan = (value == null ? false : value.getValue().equals(CategoryConstants.TYPE_OF_ASSISTANCE_LOAN.getValueKey()));
         add(loanTerms);
         toggleLoanFieldsVisibility(isLoan);     
-        typeOfAssistance.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {        
+        typeOfAssistance.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("change") {        
             private static final long serialVersionUID = -6492252081340597543L;
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
@@ -341,7 +341,7 @@ implements AmpRequiredComponentContainer{
                     new ValueToSetModel<AmpCategoryValue>(fundingStatusModel));
 
             fundingStatus.getChoiceContainer().add(
-                new AjaxFormComponentUpdatingBehavior("onchange") {
+                new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         target.add(modeOfPayment);
@@ -355,7 +355,7 @@ implements AmpRequiredComponentContainer{
                     CategoryConstants.MODE_OF_PAYMENT_NAME, true, false);
 
             fundingStatus.getChoiceContainer().add(
-                    new AjaxFormComponentUpdatingBehavior("onchange") {
+                    new AjaxFormComponentUpdatingBehavior("change") {
                         @Override
                         protected void onUpdate(AjaxRequestTarget target) {
                             send(getPage(), Broadcast.BREADTH,new FundingSectionSummaryEvent(target));
@@ -365,7 +365,7 @@ implements AmpRequiredComponentContainer{
         modeOfPayment.getChoiceContainer().setRequired(false);
         
         modeOfPayment.getChoiceContainer().add(
-                new AjaxFormComponentUpdatingBehavior("onchange") {
+                new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         send(getPage(), Broadcast.BREADTH,new FundingSectionSummaryEvent(target));
@@ -380,7 +380,7 @@ implements AmpRequiredComponentContainer{
 //      financingId.getNewLine().setVisible(false);
         
         financingId.getTextContainer().add(
-                new AjaxFormComponentUpdatingBehavior("onchange") {
+                new AjaxFormComponentUpdatingBehavior("change") {
 
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {

@@ -11,7 +11,7 @@
     import org.apache.wicket.markup.html.list.ListItem;
     import org.apache.wicket.markup.html.list.ListView;
     import org.apache.wicket.markup.html.panel.Panel;
-    import org.apache.wicket.model.AbstractReadOnlyModel;
+    import org.apache.wicket.model.IModel;
     import org.apache.wicket.model.IModel;
     import org.apache.wicket.model.Model;
     import org.apache.wicket.model.PropertyModel;
@@ -48,7 +48,7 @@ public class TranslationDecorator extends Panel {
 
         setOutputMarkupId(true);
 
-        IModel<List<String>> locales = new AbstractReadOnlyModel<List<String>>() {
+        IModel<List<String>> locales = new IModel<List<String>>() {
             @Override
             public List<String> getObject() {
                 return TranslatorUtil.getLocaleCache();
@@ -63,7 +63,7 @@ public class TranslationDecorator extends Panel {
             tdm.setLangModel(langModel);
         }
 
-        final IModel<Set<String>> availableTrnLocales = new AbstractReadOnlyModel<Set<String>>() {
+        final IModel<Set<String>> availableTrnLocales = new IModel<Set<String>>() {
             @Override
             public Set<String> getObject() {
                 return tdm.getLangForAvailableTrn();

@@ -27,6 +27,7 @@ import org.dgfoundation.amp.permissionmanager.components.features.tables.AmpPMAd
 import org.dgfoundation.amp.permissionmanager.web.PMUtil;
 import org.dgfoundation.amp.visibility.AmpObjectVisibility;
 import org.dgfoundation.amp.visibility.AmpTreeVisibility;
+import org.digijava.kernel.persistence.PersistenceManager;
 import org.digijava.module.aim.dbentity.AmpFieldsVisibility;
 import org.digijava.module.aim.dbentity.AmpTeam;
 import org.digijava.module.aim.util.DbUtil;
@@ -119,11 +120,20 @@ public class AmpPMAssignFieldPermissionComponentPanel extends AmpComponentPanel 
                 return DbUtil.filter(choice.getName());
             }
             @Override
+            protected String getChoiceId(AmpObjectVisibility choice) {
+                return AmpPMObjectVisibilitySearchModel.getKey(choice);
+            }
+            @Override
+            protected AmpObjectVisibility findChoice(String selectedString) {
+                return AmpPMObjectVisibilitySearchModel.findByKey(selectedString,
+                        (type, id) -> PersistenceManager.getSession().get(type, id));
+            }
+            @Override
             public void onSelect(AjaxRequestTarget target, AmpObjectVisibility choice) {
                 if(choice != null) {
                     ampTreeVisibilityBeanModel.setObject(PMUtil.buildTreeObjectFMPermissions(choice));
                     iTreeModel.setObject(PMUtil.createTreeModel(ampTreeVisibilityBeanModel));
-                    tree.refreshTree(iTreeModel);
+                    tree.refreshTree();
                     target.add(AmpPMAssignFieldPermissionComponentPanel.this);
                 }
             }

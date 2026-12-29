@@ -28,7 +28,7 @@ public class ResourceTranslationModel extends LocaleAwareProxyModel<String> {
         this.keyModel = id;
         if (Session.get().getMetaData(OnePagerConst.RESOURCES_TRANSLATIONS) == null)
             // will contain resource id and the ResourceTranslationStore
-            Session.get().setMetaData(OnePagerConst.RESOURCES_TRANSLATIONS, new HashMap<String, ResourceTranslation>());
+            Session.get().setMetaData(OnePagerConst.RESOURCES_TRANSLATIONS, new HashMap<String, ResourceTranslationStore>());
 
     }
 
@@ -86,7 +86,7 @@ public class ResourceTranslationModel extends LocaleAwareProxyModel<String> {
 
         if (Session.get().getMetaData(OnePagerConst.RESOURCES_TRANSLATIONS) == null)
             // will contain resource id and the ResourceTranslationStore
-            Session.get().setMetaData(OnePagerConst.RESOURCES_TRANSLATIONS, new HashMap<String, ResourceTranslation>());
+            Session.get().setMetaData(OnePagerConst.RESOURCES_TRANSLATIONS, new HashMap<String, ResourceTranslationStore>());
 
         HashMap<String, ResourceTranslationStore> translationMap = Session.get().getMetaData(
                 OnePagerConst.RESOURCES_TRANSLATIONS);

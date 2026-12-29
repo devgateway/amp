@@ -164,7 +164,7 @@ public class AmpGPINiQuestionItemFeaturePanel extends Panel {
 
         });
 
-        input.add(new AjaxFormComponentUpdatingBehavior("onchange") {
+        input.add(new AjaxFormComponentUpdatingBehavior("change") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 input.add(new AttributeModifier("class", ""));
@@ -206,7 +206,7 @@ public class AmpGPINiQuestionItemFeaturePanel extends Panel {
             IModel<AmpGPINiSurveyResponse> responseModel) {
         TextField<String> input = new TextField<String>("answerInput",
                 new PropertyModel<String>(responseModel, "textResponse"));
-        input.add(new AjaxFormComponentUpdatingBehavior("onchange") {
+        input.add(new AjaxFormComponentUpdatingBehavior("change") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 target.add(input);
@@ -276,7 +276,7 @@ public class AmpGPINiQuestionItemFeaturePanel extends Panel {
                 new PropertyModel<AmpGPINiQuestionOption>(responseModel, "questionOption"),
                 options,
                 new ChoiceRenderer<AmpGPINiQuestionOption>("description", "ampGPINiQuestionOptionId"));
-        choices.add(new AjaxFormComponentUpdatingBehavior("onchange") {
+        choices.add(new AjaxFormComponentUpdatingBehavior("change") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 target.add(choices);

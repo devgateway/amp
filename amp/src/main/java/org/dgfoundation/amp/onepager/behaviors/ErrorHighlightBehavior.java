@@ -18,7 +18,7 @@ public class ErrorHighlightBehavior extends AttributeAppender {
 
 
         public ErrorHighlightBehavior() {
-                super("class", true, new Model("error"), " ");
+                super("class", new Model("error"), " ");
         }
 
 

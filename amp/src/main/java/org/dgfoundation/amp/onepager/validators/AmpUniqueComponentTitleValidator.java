@@ -39,7 +39,7 @@ public class AmpUniqueComponentTitleValidator implements IValidator<String> {
         boolean exists = ComponentsUtil.checkComponentNameExistsExcludingGroup(validatable.getValue(), ampActivityGroupModel.getObject());
         if(exists){
             ValidationError error = new ValidationError();
-            error.addMessageKey("AmpUniqueComponentTitleValidator");
+            error.addKey("AmpUniqueComponentTitleValidator");
             validatable.error(error);
         }
     }

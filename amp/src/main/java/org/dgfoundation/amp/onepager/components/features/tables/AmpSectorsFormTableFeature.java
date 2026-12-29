@@ -11,7 +11,6 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -67,7 +66,7 @@ public class AmpSectorsFormTableFeature extends
         if (sectorClassification.getDescription() != null)
             addInfoText(sectorClassification.getDescription());
         
-        final IModel<List<AmpActivitySector>> listModel = new AbstractReadOnlyModel<List<AmpActivitySector>>() {
+        final IModel<List<AmpActivitySector>> listModel = new IModel<List<AmpActivitySector>>() {
             private static final long serialVersionUID = 1L;
 
             @Override

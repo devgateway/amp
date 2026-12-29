@@ -12,7 +12,6 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -71,7 +70,7 @@ public class AmpProgramFormTableFeature extends AmpFormTableFeaturePanel<AmpActi
         AmpActivityProgramSettings setting = ProgramUtil.getAmpActivityProgramSettings(programSettingsString);
         final IModel<AmpActivityProgramSettings> programSettings = (setting != null) ? PersistentObjectModel.getModel(setting) : null;
 
-        AbstractReadOnlyModel<List<AmpActivityProgram>> listModel = new AbstractReadOnlyModel<List<AmpActivityProgram>>() {
+        IModel<List<AmpActivityProgram>> listModel = new IModel<List<AmpActivityProgram>>() {
             private static final long serialVersionUID = 1L;
 
             @Override

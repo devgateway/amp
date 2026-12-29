@@ -5,7 +5,6 @@
 package org.dgfoundation.amp.onepager.components.features.tables;
 
 import org.apache.wicket.AttributeModifier;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.components.AmpFundingAmountComponent;
@@ -78,7 +77,7 @@ public class AmpComponentsFundingFormTableFeature extends
 
                 // read the list of organizations from related organizations page, and
                 // create a unique set with the orgs chosen
-                AbstractReadOnlyModel<List<AmpOrganisation>> orgsList = new AmpRelatedOrgsModel(activityModel, null, true);
+                IModel<List<AmpOrganisation>> orgsList = new AmpRelatedOrgsModel(activityModel, null, true);
 
 
                 // selector for related orgs
@@ -112,7 +111,7 @@ public class AmpComponentsFundingFormTableFeature extends
 
     private AmpSelectFieldPanel<AmpOrganisation> buildSelectFieldPanel(String id, String fmName, String expression,
                                                                        IModel<AmpComponentFunding> model,
-                                                                       AbstractReadOnlyModel<List<AmpOrganisation>>
+                                                                       IModel<List<AmpOrganisation>>
                                                                                orgsList) {
         AmpSelectFieldPanel<AmpOrganisation> selectField = new AmpSelectFieldPanel<AmpOrganisation>(id,
                 new PropertyModel<AmpOrganisation>(model, expression), orgsList, fmName
@@ -126,11 +125,11 @@ public class AmpComponentsFundingFormTableFeature extends
         return editorList;
     }
 
-    private AbstractReadOnlyModel<List<AmpComponentFunding>> getSubsetModel( final IModel<Set<AmpComponentFunding>> compFundsModel , final int transactionType)
+    private IModel<List<AmpComponentFunding>> getSubsetModel( final IModel<Set<AmpComponentFunding>> compFundsModel , final int transactionType)
     {
         
         
-        return new AbstractReadOnlyModel<List<AmpComponentFunding>>() {
+        return new IModel<List<AmpComponentFunding>>() {
             private static final long serialVersionUID = 370618487459839210L;
 
             @Override

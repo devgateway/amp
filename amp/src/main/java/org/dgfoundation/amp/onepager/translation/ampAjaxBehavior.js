@@ -33,8 +33,7 @@ function spawnEditBox(labelId, javascript) {
 		editor = document.createElement('input');
 		editor.setAttribute('id', editId);
 		var keypress = 'var kc=event.keyCode; if (kc==27) showLabel("'+ myId +'"); else if (kc!=13) { return true; } else saveEditBox("'+ myId+'","'+javascript+'");'; 
-		editor.setAttribute('onkeypress', 'if (Wicket.Browser.isSafari()) { return; }; ' + keypress);
-		editor.setAttribute('onkeydown', 'if (!Wicket.Browser.isSafari()) { return; }; ' + keypress);
+		editor.setAttribute('onkeydown', keypress);
 		editor.setAttribute('class', 'inputx');
 		editor.setAttribute('key', label.getAttribute('key'));
 		editor.setAttribute('style', 'width: 300px');

@@ -238,7 +238,7 @@ public class AmpFundingItemFeaturePanel extends AmpFeaturePanel<AmpFunding> {
 
 
         orgRoleSelector.getOrgSelect().getChoiceContainer().add(
-                new AjaxFormComponentUpdatingBehavior("onchange") {
+                new AjaxFormComponentUpdatingBehavior("change") {
                     private static final long serialVersionUID = 2964092433905217073L;
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {

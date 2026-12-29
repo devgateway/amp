@@ -4,6 +4,7 @@
  */
 package org.dgfoundation.amp.onepager.components;
 
+import org.dgfoundation.amp.onepager.components.upload.FileItemModel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.markup.html.image.Image;
@@ -11,7 +12,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.resource.DynamicImageResource;
-import org.apache.wicket.util.upload.FileItem;
+import org.apache.commons.fileupload.FileItem;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
 import org.dgfoundation.amp.onepager.components.fields.AmpLabelFieldPanel;
 import org.dgfoundation.amp.onepager.components.upload.FileUploadPanel;
@@ -40,7 +41,7 @@ public class AmpStructureImgListComponent<T> extends AmpComponentPanel {
         String activityId = "new";
         if (am.getObject().getAmpActivityId() != null)
             activityId = Long.toString(am.getObject().getAmpActivityId());
-        final IModel<FileItem> fileItemModel = new Model<FileItem>();
+        final IModel<FileItem> fileItemModel = new FileItemModel();
 
         final ListEditor<AmpStructureImg> imgList = createImgList(model);
         add(imgList);

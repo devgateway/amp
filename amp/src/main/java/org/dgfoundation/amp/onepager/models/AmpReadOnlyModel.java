@@ -1,8 +1,8 @@
 package org.dgfoundation.amp.onepager.models;
 
-import org.apache.wicket.model.AbstractReadOnlyModel;
+import org.apache.wicket.model.IModel;
 
-public class AmpReadOnlyModel<T> extends AbstractReadOnlyModel<T> {
+public class AmpReadOnlyModel<T> implements IModel<T> {
     private transient T object;
     
     public AmpReadOnlyModel(T o) {

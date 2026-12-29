@@ -9,7 +9,6 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -66,7 +65,7 @@ public class AmpBudgetSectionFormTableFeature extends AmpFormTableFeaturePanel <
             }
         }
         
-        AbstractReadOnlyModel<List<AmpActivityBudgetStructure>> listModel = new AbstractReadOnlyModel<List<AmpActivityBudgetStructure>>() {
+        IModel<List<AmpActivityBudgetStructure>> listModel = new IModel<List<AmpActivityBudgetStructure>>() {
             private static final long serialVersionUID = 1L;
 
             @Override

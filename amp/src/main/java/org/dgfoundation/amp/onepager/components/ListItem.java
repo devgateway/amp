@@ -1,7 +1,7 @@
 package org.dgfoundation.amp.onepager.components;
 
 import org.apache.wicket.markup.repeater.Item;
-import org.apache.wicket.model.AbstractReadOnlyModel;
+import org.apache.wicket.model.IModel;
 
 public class ListItem<T> extends Item<T>{
     public ListItem(String id, int index){
@@ -9,7 +9,7 @@ public class ListItem<T> extends Item<T>{
         setDefaultModel(new ListItemModel());
     }
 
-    private class ListItemModel extends AbstractReadOnlyModel<T>{
+    private class ListItemModel implements IModel<T>{
         public T getObject(){
             ListEditor<T> editor = (ListEditor<T>) ListItem.this.getParent();
             // items is transient: repopulate if lost across page (de)serialization

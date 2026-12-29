@@ -11,7 +11,7 @@ import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
 import org.apache.wicket.request.resource.PackageResourceReference;
-import org.apache.wicket.util.upload.FileItem;
+import org.apache.commons.fileupload.FileItem;
 import org.dgfoundation.amp.onepager.translation.TranslatorUtil;
 import org.digijava.module.aim.dbentity.AmpProjectThumbnail;
 
@@ -57,11 +57,11 @@ public class ImageUploadValidationBehavior extends Behavior {
         String markupId = component.getMarkupId();
 
 //        response.render(JavaScriptHeaderItem.forReference(
-//                new JavaScriptResourceReference(this.getClass(), "jquery.ui.widget.js"), System.currentTimeMillis() +"a", true));
+//                new JavaScriptResourceReference(this.getClass(), "jquery.ui.widget.js"), null, System.currentTimeMillis() +"a").setDefer(true));
         response.render(JavaScriptHeaderItem.forReference(
-                new JavaScriptResourceReference(this.getClass(), "jquery.iframe-transport.js"), System.currentTimeMillis() +"b", true));
+                new JavaScriptResourceReference(this.getClass(), "jquery.iframe-transport.js"), null, System.currentTimeMillis() +"b").setDefer(true));
         response.render(JavaScriptHeaderItem.forReference(
-                new JavaScriptResourceReference(this.getClass(), "jquery.fileupload.js"), System.currentTimeMillis() +"c", true));
+                new JavaScriptResourceReference(this.getClass(), "jquery.fileupload.js"), null, System.currentTimeMillis() +"c").setDefer(true));
 
         JSONObject options = new JSONObject();
         options.put("inputId", inputId);

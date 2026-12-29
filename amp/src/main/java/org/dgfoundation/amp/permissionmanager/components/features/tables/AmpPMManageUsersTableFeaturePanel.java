@@ -10,7 +10,6 @@ import org.apache.wicket.markup.html.TransparentWebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.PageableListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
 import org.dgfoundation.amp.onepager.components.features.tables.AmpFormTableFeaturePanel;
@@ -38,7 +37,7 @@ public class AmpPMManageUsersTableFeaturePanel extends AmpFormTableFeaturePanel 
         super(id, model, fmName);
         sliders = new ArrayList<TransparentWebMarkupContainer>();
 
-        AbstractReadOnlyModel<List<User>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(model);
+        IModel<List<User>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(model);
         
         list = new PageableListView<User>("usersList", listModel, 5) {
             private static final long serialVersionUID = 7218457979728871528L;

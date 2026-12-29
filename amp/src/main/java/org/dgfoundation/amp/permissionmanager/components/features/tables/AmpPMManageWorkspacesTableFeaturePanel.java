@@ -10,7 +10,6 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.PageableListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -48,7 +47,7 @@ public class AmpPMManageWorkspacesTableFeaturePanel extends AmpFormTableFeatureP
     public AmpPMManageWorkspacesTableFeaturePanel(String id, IModel<Set<AmpTeam>> model, String fmName, boolean hideLeadingNewLine) throws Exception {
         super(id, model, fmName, hideLeadingNewLine);
 
-        AbstractReadOnlyModel<List<AmpTeam>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(model);
+        IModel<List<AmpTeam>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(model);
         list = new PageableListView<AmpTeam>("usersList", listModel, 5) {
             private static final long serialVersionUID = 7218457979728871528L;
             @Override
@@ -57,7 +56,7 @@ public class AmpPMManageWorkspacesTableFeaturePanel extends AmpFormTableFeatureP
                 
                 DropDownChoice<String> strategies = new DropDownChoice<String>("permStrategies", new PropertyModel<String>(item.getModelObject(), "permissionStrategy"),PMUtil.PERM_STRATEGIES);
                 item.add(strategies);
-                strategies.add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                strategies.add(new AjaxFormComponentUpdatingBehavior("change") {
                     protected void onUpdate(AjaxRequestTarget target) {
                         PMUtil.updateAmpObj(item.getModelObject());
                         target.add(AmpPMManageWorkspacesTableFeaturePanel.this);

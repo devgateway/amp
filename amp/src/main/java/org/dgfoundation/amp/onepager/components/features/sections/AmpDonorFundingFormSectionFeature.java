@@ -14,7 +14,6 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.FormComponent;
 import org.apache.wicket.markup.html.link.ExternalLink;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -70,7 +69,7 @@ public class AmpDonorFundingFormSectionFeature extends
 
     private IModel<Set<AmpOrgRole>> orgRoleModel;
     private IModel<Set<AmpOrgRole>> fundingOrgRoleModel;
-    private AbstractReadOnlyModel<List<AmpFunding>> listModel;
+    private IModel<List<AmpFunding>> listModel;
     private PropertyModel<Set<AmpFunding>> fundingModel;
     private AmpAjaxLinkField addNewFunding;
     private AmpOrgRoleSelectorComponent orgRoleSelector;
@@ -150,7 +149,7 @@ public class AmpDonorFundingFormSectionFeature extends
         ListItem<AmpOrgRole> delItem = null;
         AmpOrgRole ampOrgRoleToDelete  = null;
         for (int i = 0; i < listEditor.size(); i++) {
-            ListItem<AmpOrgRole> listItem = (ListItem<AmpOrgRole>) listEditor.get(i);
+            ListItem<AmpOrgRole> listItem = (ListItem<AmpOrgRole>) OnePagerUtil.childAt(listEditor, i);
             ampOrgRoleToDelete = (AmpOrgRole) listItem.getModelObject();
             if (ampOrgRoleToDelete.getOrganisation().getIdentifier().equals(orgRole.getOrganisation().getIdentifier())
                     && ampOrgRoleToDelete.getRole().getIdentifier().equals(orgRole.getRole().getIdentifier())) {
@@ -161,7 +160,7 @@ public class AmpDonorFundingFormSectionFeature extends
         }
         if (idx > -1) {
             for (int i = idx + 1; i < listEditor.size(); i++) {
-                ListItem<?> item = (ListItem<?>) listEditor.get(i);
+                ListItem<?> item = (ListItem<?>) OnePagerUtil.childAt(listEditor, i);
                 item.setIndex(item.getIndex() - 1);
             }
 
@@ -442,7 +441,7 @@ public class AmpDonorFundingFormSectionFeature extends
 
         // when the org select changes, update the status of the addNewFunding
         // button, enable it if there is a selection made, disable it otherwise
-        orgRoleSelector.getOrgSelect().getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+        orgRoleSelector.getOrgSelect().getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
 
                     private static final long serialVersionUID = 2964092433905217073L;
 

@@ -17,7 +17,7 @@ public final class CustomDoubleConverter extends AbstractNumberConverter<Double>
     public static final CustomDoubleConverter INSTANCE = new CustomDoubleConverter();
 
     @Override
-    public NumberFormat getNumberFormat(Locale locale) {
+    protected NumberFormat newNumberFormat(Locale locale) {
         return FormatHelper.getDecimalFormat(true);
     }
 
@@ -28,10 +28,10 @@ public final class CustomDoubleConverter extends AbstractNumberConverter<Double>
 
     @Override
     public Double convertToObject(String value, Locale locale) throws ConversionException {
-        DoubleConverter converter = (DoubleConverter) DoubleConverter.INSTANCE;
+        
         DecimalFormat formatter = FormatHelper.getDecimalFormat(true);
+        DoubleConverter converter = new FormattedDoubleConverter(formatter);
         try {
-            converter.setNumberFormat(locale, formatter);
             return converter.convertToObject(value, locale);
         } catch (ConversionException e) {
             throw newCustomMessageException(e, formatter.toLocalizedPattern());

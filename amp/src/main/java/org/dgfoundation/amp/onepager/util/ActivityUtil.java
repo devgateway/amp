@@ -1403,8 +1403,7 @@ public class ActivityUtil {
                                 logger.error("Error while getting data stream from JCR:", e);
                             }
 
-                            FileUpload file = new FileUpload(new FileItemEx(fileName, contentType, fileData, fileSize));
-                            d.setFile(file);
+                            d.setFile(new FileItemEx(fileName, contentType, fileData, fileSize));
                             newResources.add(d);
                             deletedResources.add(d.getExistingDocument());
                         }

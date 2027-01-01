@@ -14,6 +14,7 @@ import org.apache.poi.hssf.usermodel.HSSFCell;
 import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.CellType;
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
@@ -220,7 +221,7 @@ public class CSVExportAction
               }
 
             if (ccell != null) {
-              if (ccell.getCellType() == HSSFCell.CELL_TYPE_NUMERIC) {
+              if (ccell.getCellType() == CellType.NUMERIC) {
                 s = Double.toString(ccell.getNumericCellValue());
                 if (s.matches(".*[eE].*")) {
                     double value = Double.parseDouble(String.valueOf(ccell.getNumericCellValue()));

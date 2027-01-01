@@ -110,13 +110,13 @@ public class GPIReportIndicator5aXlsxExporter extends GPIReportXlsxExporter {
     }
 
     @Override
-    public int getCellType(String columnName) {
+    public CellType getCellType(String columnName) {
         switch (columnName) {
         case MeasureConstants.ACTUAL_DISBURSEMENTS:
         case MeasureConstants.PLANNED_DISBURSEMENTS:
         case GPIReportConstants.COLUMN_TOTAL_ACTUAL_DISBURSEMENTS:
         case GPIReportConstants.COLUMN_DISBURSEMENTS_OTHER_PROVIDERS:
-            return Cell.CELL_TYPE_NUMERIC;
+            return CellType.NUMERIC;
         default:
             return super.getCellType(columnName);
         }

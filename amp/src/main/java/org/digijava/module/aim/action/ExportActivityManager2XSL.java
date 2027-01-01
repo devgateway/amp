@@ -3,6 +3,7 @@ package org.digijava.module.aim.action;
 import org.apache.log4j.Logger;
 import org.apache.poi.hssf.usermodel.*;
 import org.apache.poi.hssf.util.HSSFColor;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
@@ -46,12 +47,12 @@ public ActionForward execute(ActionMapping mapping, ActionForm form,
     // title cells
  HSSFCellStyle titleCS = wb.createCellStyle();
  titleCS.setWrapText(true);
- titleCS.setFillForegroundColor(HSSFColor.BROWN.index);
+ titleCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BROWN.getIndex());
  HSSFFont fontHeader = wb.createFont();
  fontHeader.setFontName(HSSFFont.FONT_ARIAL);
  fontHeader.setFontHeightInPoints((short) 10);
- fontHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
- titleCS.setAlignment(HSSFCellStyle.ALIGN_CENTER);
+ fontHeader.setBold(true);
+ titleCS.setAlignment(HorizontalAlignment.CENTER);
  titleCS.setFont(fontHeader);
 
 

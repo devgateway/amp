@@ -251,11 +251,11 @@ public class GroupReportDataXLS extends XLSExporter{
             cell=row.createCell(colId.shortValue());
             cell.setCellValue(/*translatedReportName+" "+*/this.metadata.getName());
             HSSFCellStyle cs = wb.createCellStyle();
-            cs.setFillBackgroundColor(HSSFColor.BROWN.index);
+            cs.setFillBackgroundColor(HSSFColor.HSSFColorPredefined.BROWN.getIndex());
             HSSFFont font = wb.createFont();
             font.setFontName(HSSFFont.FONT_ARIAL);
             font.setFontHeightInPoints((short)18);          
-            font.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+            font.setBold(true);
             cs.setFont(font);       
             cell.setCellStyle(cs);
             row.setHeightInPoints(30);

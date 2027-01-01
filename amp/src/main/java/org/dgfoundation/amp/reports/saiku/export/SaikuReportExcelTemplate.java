@@ -1,6 +1,5 @@
 package org.dgfoundation.amp.reports.saiku.export;
 
-import org.apache.poi.hssf.usermodel.HSSFCellStyle;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.ss.util.RegionUtil;
@@ -47,73 +46,73 @@ public class SaikuReportExcelTemplate {
         Font fontHeaderAndTotal = wb.createFont();
         fontHeaderAndTotal.setColor(IndexedColors.BLACK.getIndex());
         Font fontBold = wb.createFont();
-        fontBold.setBoldweight(Font.BOLDWEIGHT_BOLD);
+        fontBold.setBold(true);
         
         headerCellStyle = wb.createCellStyle();
-        headerCellStyle.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        headerCellStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         headerCellStyle.setFillForegroundColor(IndexedColors.PALE_BLUE.getIndex());
-        headerCellStyle.setAlignment(CellStyle.ALIGN_CENTER);
+        headerCellStyle.setAlignment(HorizontalAlignment.CENTER);
         headerCellStyle.setWrapText(true);
-        headerCellStyle.setBorderTop(CellStyle.BORDER_THIN);
-        headerCellStyle.setBorderBottom(CellStyle.BORDER_THIN);
-        headerCellStyle.setBorderRight(CellStyle.BORDER_THIN);
-        headerCellStyle.setBorderLeft(CellStyle.BORDER_THIN);
+        headerCellStyle.setBorderTop(BorderStyle.THIN);
+        headerCellStyle.setBorderBottom(BorderStyle.THIN);
+        headerCellStyle.setBorderRight(BorderStyle.THIN);
+        headerCellStyle.setBorderLeft(BorderStyle.THIN);
         headerCellStyle.setFont(fontHeaderAndTotal);
 
         headerCleanStyle = wb.createCellStyle();
-        headerCleanStyle.setAlignment(CellStyle.ALIGN_CENTER);
+        headerCleanStyle.setAlignment(HorizontalAlignment.CENTER);
         headerCleanStyle.setWrapText(true);
         headerCleanStyle.setFont(fontHeaderAndTotal);
 
         totalCellStyle = wb.createCellStyle();
-        totalCellStyle.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        totalCellStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         totalCellStyle.setFillForegroundColor(IndexedColors.PALE_BLUE.getIndex());
-        totalCellStyle.setAlignment(CellStyle.ALIGN_CENTER);
+        totalCellStyle.setAlignment(HorizontalAlignment.CENTER);
         totalCellStyle.setFont(fontHeaderAndTotal);
         totalCellStyle.setWrapText(true);
         
         totalNumberStyle = wb.createCellStyle();
         totalNumberStyle.cloneStyleFrom(totalCellStyle);
-        totalNumberStyle.setAlignment(CellStyle.ALIGN_RIGHT);
+        totalNumberStyle.setAlignment(HorizontalAlignment.RIGHT);
 
         // Important: DO NOT change this style (is used as a marker for total rows in plain export).
         totalCleanStyle = wb.createCellStyle();
-        totalCleanStyle.setAlignment(CellStyle.ALIGN_LEFT);
+        totalCleanStyle.setAlignment(HorizontalAlignment.LEFT);
         totalCleanStyle.setFont(fontHeaderAndTotal);
         totalCleanStyle.setWrapText(true);
 
         CellStyle subTotalLvl1 = wb.createCellStyle();
-        subTotalLvl1.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        subTotalLvl1.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         subTotalLvl1.setFillForegroundColor(IndexedColors.GREY_50_PERCENT.getIndex());
-        subTotalLvl1.setAlignment(CellStyle.ALIGN_RIGHT);
+        subTotalLvl1.setAlignment(HorizontalAlignment.RIGHT);
         subTotalLvl1.setWrapText(true);
         subTotalLvl1.setFont(fontHeaderAndTotal);
         subTotals.put(0, subTotalLvl1);
 
         CellStyle subTotalLvl2 = wb.createCellStyle();
-        subTotalLvl2.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        subTotalLvl2.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         subTotalLvl2.setFillForegroundColor(IndexedColors.GREY_40_PERCENT.getIndex());
-        subTotalLvl2.setAlignment(CellStyle.ALIGN_RIGHT);
+        subTotalLvl2.setAlignment(HorizontalAlignment.RIGHT);
         subTotalLvl2.setWrapText(true);
         subTotalLvl2.setFont(fontHeaderAndTotal);
         subTotals.put(1, subTotalLvl2);
 
         CellStyle subTotalLvl3 = wb.createCellStyle();
-        subTotalLvl3.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        subTotalLvl3.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         subTotalLvl3.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
-        subTotalLvl3.setAlignment(CellStyle.ALIGN_RIGHT);
+        subTotalLvl3.setAlignment(HorizontalAlignment.RIGHT);
         subTotalLvl3.setWrapText(true);
         subTotalLvl3.setFont(fontHeaderAndTotal);
         subTotals.put(2, subTotalLvl3);
 
         hierarchyStyle = wb.createCellStyle();
-        hierarchyStyle.setVerticalAlignment(HSSFCellStyle.VERTICAL_CENTER);
+        hierarchyStyle.setVerticalAlignment(VerticalAlignment.CENTER);
 
         numberStyle = wb.createCellStyle();
-        numberStyle.setAlignment(CellStyle.ALIGN_RIGHT);
+        numberStyle.setAlignment(HorizontalAlignment.RIGHT);
 
         settingsOptionStyle = wb.createCellStyle();
-        settingsOptionStyle.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        settingsOptionStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         settingsOptionStyle.setFillForegroundColor(IndexedColors.PALE_BLUE.getIndex());
         settingsOptionStyle.setFont(fontBold);
 
@@ -170,9 +169,9 @@ public class SaikuReportExcelTemplate {
     
     
     public static void fillHeaderRegionWithBorder(Workbook workbook, Sheet sheet, CellRangeAddress headerRegion) {
-        RegionUtil.setBorderTop((int) CellStyle.BORDER_THIN, headerRegion, sheet, workbook);
-        RegionUtil.setBorderLeft((int) CellStyle.BORDER_THIN, headerRegion, sheet, workbook);
-        RegionUtil.setBorderRight((int) CellStyle.BORDER_THIN, headerRegion, sheet, workbook);
-        RegionUtil.setBorderBottom((int) CellStyle.BORDER_THIN, headerRegion, sheet, workbook);
+        RegionUtil.setBorderTop(BorderStyle.THIN, headerRegion, sheet);
+        RegionUtil.setBorderLeft(BorderStyle.THIN, headerRegion, sheet);
+        RegionUtil.setBorderRight(BorderStyle.THIN, headerRegion, sheet);
+        RegionUtil.setBorderBottom(BorderStyle.THIN, headerRegion, sheet);
     }
 }

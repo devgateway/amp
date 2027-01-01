@@ -7,6 +7,7 @@
 package org.dgfoundation.amp.ar.view.xls;
 
 import org.apache.poi.hssf.usermodel.*;
+import org.apache.poi.ss.usermodel.CellType;
 import org.dgfoundation.amp.ar.ArConstants;
 import org.dgfoundation.amp.ar.Exporter;
 import org.dgfoundation.amp.ar.ReportData;
@@ -102,7 +103,7 @@ public class TrailCellsXLS extends XLSExporter {
                     element.invokeExporter(this);
                 }else if (!metadata.getHideActivities()){
                     HSSFCell cell2=this.getCell(hierarchyStyle);
-                    cell2.setCellType(HSSFCell.CELL_TYPE_STRING);
+                    cell2.setCellType(CellType.STRING);
                     cell2.setCellValue("");
                     colId.inc();
                 }

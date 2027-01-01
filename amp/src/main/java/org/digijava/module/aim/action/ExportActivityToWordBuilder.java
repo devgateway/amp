@@ -32,6 +32,7 @@ import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.chart.plot.Plot;
 import org.jfree.chart.renderer.category.CategoryItemRenderer;
+import org.openxmlformats.schemas.officeDocument.x2006.sharedTypes.STOnOff1;
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 
 import javax.servlet.http.HttpServletRequest;
@@ -461,7 +462,7 @@ public class ExportActivityToWordBuilder {
             String columnVal;
             XWPFTable internalTbl = buildXwpfTable(1);
             internalTbl.setWidth(WIDTH);
-            setTableAlignment(internalTbl, STJc.LEFT);
+            setTableAlignment(internalTbl, TableRowAlign.LEFT);
 
             columnVal = "";
             if (activity.getInternalIds() != null) {
@@ -491,11 +492,11 @@ public class ExportActivityToWordBuilder {
             }
             
             if (isNumber) {
-                par.getCTP().getPPr().getBidi().setVal(STOnOff.OFF);
+                par.getCTP().getPPr().getBidi().setVal(STOnOff1.OFF);
                 par.setIndentFromLeft(CELL_LEFT_INDENT_SPACE);
                 par.setAlignment(ParagraphAlignment.LEFT);
             } else {
-                par.getCTP().getPPr().getBidi().setVal(STOnOff.ON);
+                par.getCTP().getPPr().getBidi().setVal(STOnOff1.ON);
             }
         } else if (isNumber) {
             par.setIndentFromRight(CELL_LEFT_INDENT_SPACE);
@@ -505,15 +506,9 @@ public class ExportActivityToWordBuilder {
     
     private static void setRunOrientation(XWPFRun run, boolean isLtr) {
         if (SiteUtils.isEffectiveLangRTL()) {
-            if (run.getCTR().getRPr() == null) {
-                run.getCTR().addNewRPr().addNewRtl();
-            }
-            if (run.getCTR().addNewRPr().getRtl() == null) {
-                run.getCTR().addNewRPr().addNewRtl();
-            }
-            
-            STOnOff.Enum st = isLtr ? STOnOff.FALSE : STOnOff.TRUE;
-            run.getCTR().addNewRPr().addNewRtl().setVal(st);
+            CTRPr rPr = run.getCTR().isSetRPr() ? run.getCTR().getRPr() : run.getCTR().addNewRPr();
+            CTOnOff rtl = rPr.sizeOfRtlArray() > 0 ? rPr.getRtlArray(0) : rPr.addNewRtl();
+            rtl.setVal(isLtr ? STOnOff1.OFF : STOnOff1.ON);
         }
     }
 
@@ -538,7 +533,7 @@ public class ExportActivityToWordBuilder {
     private XWPFTable buildXwpfTable(int columns) {
         doc.createParagraph();
         XWPFTable table = doc.createTable(1, columns);
-        setTableAlignment(table, STJc.CENTER);
+        setTableAlignment(table, TableRowAlign.CENTER);
         table.getCTTbl().getTblPr().unsetTblBorders();
 
         CTTblWidth oWidth = table.getCTTbl().getTblPr().addNewTblW();
@@ -547,9 +542,9 @@ public class ExportActivityToWordBuilder {
 
         if (SiteUtils.isEffectiveLangRTL()) {
             if (table.getCTTbl().getTblPr() == null) {
-                table.getCTTbl().addNewTblPr().addNewBidiVisual().setVal(STOnOff.ON);
+                table.getCTTbl().addNewTblPr().addNewBidiVisual().setVal(STOnOff1.ON);
             } else {
-                table.getCTTbl().getTblPr().addNewBidiVisual().setVal(STOnOff.ON);
+                table.getCTTbl().getTblPr().addNewBidiVisual().setVal(STOnOff1.ON);
             }
         }
         return table;
@@ -559,10 +554,10 @@ public class ExportActivityToWordBuilder {
             throws WorkerException {
         if (FeaturesUtil.isVisibleModule("/Activity Form/Funding/Overview Section/Total Number of Funding Sources")) {
             ExportSectionHelper eshTitle = new ExportSectionHelper("Total Number of Funding Sources", true)
-                    .setWidth(WIDTH).setAlign(STJc.LEFT);
+                    .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
             createSectionTable(eshTitle);
             ExportSectionHelper eshProjectCostTable = new ExportSectionHelper(null, false)
-                    .setWidth(WIDTH).setAlign(STJc.LEFT);
+                    .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
             Integer total = activityForm.getIdentification().getFundingSourcesNumber();
             eshProjectCostTable.addRowData(new ExportSectionHelperRowData("Total", null, null, true).
                     addRowData(total == null ? "" : total.toString()));
@@ -599,7 +594,7 @@ public class ExportActivityToWordBuilder {
             
             XWPFTable table = buildXwpfTable(1);
             table.setWidth(WIDTH);
-            setTableAlignment(table, STJc.CENTER);
+            setTableAlignment(table, TableRowAlign.CENTER);
 
             // chart
             ByteArrayOutputStream outByteStream1 = new ByteArrayOutputStream();
@@ -641,7 +636,7 @@ public class ExportActivityToWordBuilder {
             
             XWPFTable table = buildXwpfTable(1);
             table.setWidth(WIDTH);
-            setTableAlignment(table, STJc.CENTER);
+            setTableAlignment(table, TableRowAlign.CENTER);
 
             // chart
             Set<IndicatorActivity> values = activity.getIndicators();
@@ -682,7 +677,7 @@ public class ExportActivityToWordBuilder {
     private void getActivityCreationFieldsTables() throws WorkerException {
 
         ExportSectionHelper sectionHelper = new ExportSectionHelper(null)
-                .setWidth(WIDTH).setAlign(STJc.LEFT);
+                .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
         /**
          * Activity created by
          */
@@ -740,12 +735,12 @@ public class ExportActivityToWordBuilder {
         if (FeaturesUtil
                 .isVisibleModule("/Activity Form/Contracts")) {
             ExportSectionHelper sectionHelper = new ExportSectionHelper(
-                    "IPA Contracting", true).setWidth(WIDTH).setAlign(STJc.LEFT);
+                    "IPA Contracting", true).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
             createSectionTable(sectionHelper);
 
             if (activityForm.getContracts().getContracts() != null) {
                 sectionHelper = new ExportSectionHelper(null, false).setWidth(
-                        WIDTH).setAlign(STJc.LEFT);
+                        WIDTH).setAlign(TableRowAlign.LEFT);
 
                 for (IPAContract contract : (List<IPAContract>) activityForm
                         .getContracts().getContracts()) {
@@ -1434,7 +1429,7 @@ public class ExportActivityToWordBuilder {
         if (FeaturesUtil.isVisibleModule("/Activity Form/Structures")) {
 
             ExportSectionHelper eshTitle = new ExportSectionHelper(TranslatorWorker.translateText("Structures"),
-                    true).setWidth(WIDTH).setAlign(STJc.LEFT);
+                    true).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
 
             createSectionTable(eshTitle);
 
@@ -1443,7 +1438,7 @@ public class ExportActivityToWordBuilder {
             ArrayList<AmpStructure> res = new ArrayList<AmpStructure>();
             for (AmpStructure struc : structures) {
                 ExportSectionHelper eshProjectCostTable = new ExportSectionHelper(
-                        null, false).setWidth(WIDTH).setAlign(STJc.LEFT);
+                        null, false).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
                 eshProjectCostTable.addRowData(new ExportSectionHelperRowData(
                         "Name", null, null, true).addRowData(struc.getTitle()));
                 String typeName = "";
@@ -1491,7 +1486,7 @@ public class ExportActivityToWordBuilder {
             throws WorkerException {
 
         if (FeaturesUtil.isVisibleModule("/Activity Form/Funding/Overview Section/" + costName)) {
-            ExportSectionHelper eshTitle = new ExportSectionHelper(costName, true).setWidth(WIDTH).setAlign(STJc.LEFT);
+            ExportSectionHelper eshTitle = new ExportSectionHelper(costName, true).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
             createSectionTable(eshTitle);
             String currencyCode = null;
             if (projCost != null) {
@@ -1501,7 +1496,7 @@ public class ExportActivityToWordBuilder {
                 currencyCode = CurrencyUtil.getCurrencyByCode(Constants.DEFAULT_CURRENCY).getCurrencyCode();
             }
             ExportSectionHelper eshProjectCostTable = new ExportSectionHelper(null, false).
-                    setWidth(WIDTH).setAlign(STJc.LEFT);
+                    setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
             eshProjectCostTable.addRowData(new ExportSectionHelperRowData("Cost", null, null,
                     true).
                     addRowLtrData(projCost == null ? null : projCost.getFunAmount()).
@@ -1533,11 +1528,11 @@ public class ExportActivityToWordBuilder {
         if (FeaturesUtil.isVisibleModule("/Activity Form/Budget Structure")) {
 
             ExportSectionHelper eshTitle = new ExportSectionHelper("Budget Structure", true)
-                    .setWidth(WIDTH).setAlign(STJc.LEFT);
+                    .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
             createSectionTable(eshTitle);
 
             ExportSectionHelper eshBudgetStructureTable = new ExportSectionHelper(null, false)
-                    .setWidth(WIDTH).setAlign(STJc.LEFT);
+                    .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
 
             if (activity.getActBudgetStructure().size() > 0) {
                 Iterator<AmpActivityBudgetStructure> it = activity.getActBudgetStructure().iterator();
@@ -1562,7 +1557,7 @@ public class ExportActivityToWordBuilder {
             throws WorkerException {
         HttpSession session = request.getSession();
         ExportSectionHelper eshTitle = new ExportSectionHelper("Contact Information", true).
-                setWidth(WIDTH).setAlign(STJc.LEFT);
+                setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
 
         boolean isContactInformationVisible = FeaturesUtil.isVisibleModule("/Activity Form/Contacts")
                 && ((TeamMember) session.getAttribute(Constants.CURRENT_MEMBER) != null || FeaturesUtil
@@ -1571,7 +1566,7 @@ public class ExportActivityToWordBuilder {
         if (isContactInformationVisible) {
             createSectionTable(eshTitle);
             ExportSectionHelper eshContactInfoTable = new ExportSectionHelper(null, false)
-                    .setWidth(WIDTH).setAlign(STJc.LEFT);
+                    .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
 
             // Donor funding contact information
             if (FeaturesUtil.isVisibleModule("/Activity Form/Contacts/Donor Contact Information")) {
@@ -1633,9 +1628,9 @@ public class ExportActivityToWordBuilder {
      */
     private void getRelatedOrgsTables() throws WorkerException {
 
-        ExportSectionHelper eshTitle = new ExportSectionHelper("Organizations", true).setWidth(WIDTH).setAlign(STJc
+        ExportSectionHelper eshTitle = new ExportSectionHelper("Organizations", true).setWidth(WIDTH).setAlign(TableRowAlign
         .LEFT);
-        ExportSectionHelper eshRelatedOrgsTable = new ExportSectionHelper(null, false).setWidth(WIDTH).setAlign(STJc
+        ExportSectionHelper eshRelatedOrgsTable = new ExportSectionHelper(null, false).setWidth(WIDTH).setAlign(TableRowAlign
         .LEFT);
 
         if (FeaturesUtil.isVisibleModule("/Activity Form/Organizations")) {
@@ -1758,14 +1753,14 @@ public class ExportActivityToWordBuilder {
     private void getIssuesTables() throws WorkerException {
 
         if (FeaturesUtil.isVisibleModule("/Activity Form/Issues Section")) {
-            ExportSectionHelper eshTitle = new ExportSectionHelper("Issues", true).setWidth(WIDTH).setAlign(STJc.LEFT);
+            ExportSectionHelper eshTitle = new ExportSectionHelper("Issues", true).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
             createSectionTable(eshTitle);
 
             if (activity.getIssues() != null && !activity.getIssues().isEmpty()) {
                 Set<AmpIssues> issues = activity.getIssues();
 
                 ExportSectionHelper eshIssuesTable = new ExportSectionHelper(null, false)
-                        .setWidth(WIDTH).setAlign(STJc.LEFT);
+                        .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
                 for (AmpIssues issue : issues) {
                     String issueName = issue.getName();
                     if (FeaturesUtil.isVisibleModule("/Activity Form/Issues Section/Issue/Date")) {
@@ -1809,14 +1804,14 @@ public class ExportActivityToWordBuilder {
         
         if (FeaturesUtil.isVisibleModule(regObsModulePath)) {
             ExportSectionHelper eshTitle = new ExportSectionHelper("Regional Observations", true)
-                    .setWidth(WIDTH).setAlign(STJc.LEFT);
+                    .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
             createSectionTable(eshTitle);
             
             if (activity.getRegionalObservations() != null && !activity.getRegionalObservations().isEmpty()) {
                 Set<AmpRegionalObservation> regObsValues = activity.getRegionalObservations();
                 
                 ExportSectionHelper eshRegObsSection = new ExportSectionHelper(null, false)
-                        .setWidth(WIDTH).setAlign(STJc.LEFT);
+                        .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
                 for (AmpRegionalObservation regObs : regObsValues) {
                     String issueName = regObs.getName();
                     if (FeaturesUtil.isVisibleModule(regObsDatePath)) {
@@ -1856,14 +1851,14 @@ public class ExportActivityToWordBuilder {
         
         if (FeaturesUtil.isVisibleModule(lmoModulePath)) {
             ExportSectionHelper eshTitle = new ExportSectionHelper("Line Ministry Observations", true)
-                    .setWidth(WIDTH).setAlign(STJc.LEFT);
+                    .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
             createSectionTable(eshTitle);
             
             if (activity.getLineMinistryObservations() != null && !activity.getLineMinistryObservations().isEmpty()) {
                 Set<AmpLineMinistryObservation> lmoValues = activity.getLineMinistryObservations();
                 
                 ExportSectionHelper eshLmoSection = new ExportSectionHelper(null, false)
-                        .setWidth(WIDTH).setAlign(STJc.LEFT);
+                        .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
                 for (AmpLineMinistryObservation lmo : lmoValues) {
                     String issueName = lmo.getName();
                     if (FeaturesUtil.isVisibleModule(lmoDatePath)) {
@@ -1929,7 +1924,7 @@ public class ExportActivityToWordBuilder {
 
 
         HttpSession session = request.getSession();
-        ExportSectionHelper eshTitle = new ExportSectionHelper("Components", true).setWidth(WIDTH).setAlign(STJc.LEFT);
+        ExportSectionHelper eshTitle = new ExportSectionHelper("Components", true).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
 
         if (FeaturesUtil.isVisibleModule("/Activity Form/Components")) {
             createSectionTable(eshTitle);
@@ -1946,7 +1941,7 @@ public class ExportActivityToWordBuilder {
                     if (!org.digijava.module.aim.helper.GlobalSettings.getInstance()
                             .getShowComponentFundingByYear()) {
                         ExportSectionHelper eshCompFundingDetails = new ExportSectionHelper(
-                                null, false).setWidth(WIDTH).setAlign(STJc.LEFT);
+                                null, false).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
                         eshCompFundingDetails
                                 .addRowData((new ExportSectionHelperRowData(comp
                                         .getTitle(), null, null, false)));
@@ -2014,7 +2009,7 @@ public class ExportActivityToWordBuilder {
                             .getShowComponentFundingByYear()
                             && FeaturesUtil.isVisibleModule("Components Resume")) {
                         ExportSectionHelper fundingByYearSection = new ExportSectionHelper(
-                                null, false).setWidth(WIDTH).setAlign(STJc.LEFT);
+                                null, false).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
                         ExportSectionHelperRowData rowData = new ExportSectionHelperRowData(
                                 "Component Code", null, null, true).addRowData(comp
                                 .getCode());
@@ -2137,7 +2132,7 @@ public class ExportActivityToWordBuilder {
     private void getRegionalFundingTables() throws WorkerException {
 
         ExportSectionHelper eshTitle = new ExportSectionHelper("Regional Fundings", true)
-                .setWidth(WIDTH).setAlign(STJc.LEFT);
+                .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
         if (FeaturesUtil.isVisibleModule("/Activity Form/Regional Funding")) {
             createSectionTable(eshTitle);
             if (activity.getRegionalFundings() != null && !activity.getRegionalFundings().isEmpty()) {
@@ -2153,7 +2148,7 @@ public class ExportActivityToWordBuilder {
                     // Commitments
                     if (regFnd.getTransactionType() == Constants.COMMITMENT && visibleModuleRegCommitments) {
                         ExportSectionHelper eshRegFundingDetails = new ExportSectionHelper(null, false)
-                                .setWidth(WIDTH).setAlign(STJc.LEFT);
+                                .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
                         eshRegFundingDetails.addRowData((new ExportSectionHelperRowData(FundingCalculationsHelper
                         .getTransactionTypeLabel(regFnd
                                 .getTransactionType()), null, null, true))
@@ -2170,7 +2165,7 @@ public class ExportActivityToWordBuilder {
                     // Disbursements
                     if (regFnd.getTransactionType() == Constants.DISBURSEMENT && visibleModuleRegDisbursements) {
                         ExportSectionHelper eshRegFundingDetails = new ExportSectionHelper(null, false)
-                                .setWidth(WIDTH).setAlign(STJc.LEFT);
+                                .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
                         eshRegFundingDetails.addRowData((new ExportSectionHelperRowData(FundingCalculationsHelper
                         .getTransactionTypeLabel(regFnd
                                 .getTransactionType()), null, null, true))
@@ -2187,7 +2182,7 @@ public class ExportActivityToWordBuilder {
                     // Expenditures
                     if (regFnd.getTransactionType() == Constants.EXPENDITURE && visibleModuleRegExpenditures) {
                         ExportSectionHelper eshRegFundingDetails = new ExportSectionHelper(null, false)
-                                .setWidth(WIDTH).setAlign(STJc.LEFT);
+                                .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
                         eshRegFundingDetails.addRowData((new ExportSectionHelperRowData(FundingCalculationsHelper
                         .getTransactionTypeLabel(regFnd
                                 .getTransactionType()), null, null, true))
@@ -2214,7 +2209,7 @@ public class ExportActivityToWordBuilder {
     private void getDonorFundingTables() throws WorkerException {
         if (FeaturesUtil.isVisibleModule("/Activity Form/Funding")) {
             ExportSectionHelper eshTitle = new ExportSectionHelper("Donor Funding", true).setWidth(WIDTH)
-                    .setAlign(STJc.LEFT);
+                    .setAlign(TableRowAlign.LEFT);
             HttpSession session = request.getSession();
 
             createSectionTable(eshTitle);
@@ -2240,7 +2235,7 @@ public class ExportActivityToWordBuilder {
             if (activity.getFunding() != null && !activity.getFunding().isEmpty()) {
                 for (AmpFunding fnd : (Set<AmpFunding>) activity.getFunding()) {
                     ExportSectionHelper eshDonorInfo = new ExportSectionHelper(null, false)
-                            .setWidth(WIDTH).setAlign(STJc.LEFT);
+                            .setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
 
                     buildFunding(fnd, eshDonorInfo);
 
@@ -2260,7 +2255,7 @@ public class ExportActivityToWordBuilder {
                         ExportSectionHelper eshDonorFundingDetails =
                                 new ExportSectionHelper(null, false).setWidth(WIDTH)
 
-                                .setAlign(STJc.LEFT);
+                                .setAlign(TableRowAlign.LEFT);
                         for (String transTypeKey : structuredFundings.keySet()) {
 
                             Map<String, Set<AmpFundingDetail>> transTypeGroup = structuredFundings.get(transTypeKey);
@@ -2607,7 +2602,7 @@ public class ExportActivityToWordBuilder {
                 : activityForm.getCurrCode();
 
         ExportSectionHelper fundingTotalsDetails = new ExportSectionHelper(
-                null, false).setWidth(WIDTH).setAlign(STJc.LEFT);
+                null, false).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
 
         if (visibleModuleCommitments) {
             // TOTAL PLANNED COMMITMENTS
@@ -2687,7 +2682,7 @@ public class ExportActivityToWordBuilder {
         FundingCalculationsHelper calc = new FundingCalculationsHelper();
         calc.doCalculations(fnd, toCurrCode);
 
-        ExportSectionHelper mtefProjections = new ExportSectionHelper(null, false).setWidth(WIDTH).setAlign(STJc.LEFT);
+        ExportSectionHelper mtefProjections = new ExportSectionHelper(null, false).setWidth(WIDTH).setAlign(TableRowAlign.LEFT);
         ExportSectionHelperRowData sectionHelperRowData = new ExportSectionHelperRowData("Mtef Projections", null,
         null, true);
         mtefProjections.addRowData(sectionHelperRowData);
@@ -3538,7 +3533,7 @@ public class ExportActivityToWordBuilder {
         String columnVal;
         int rowAmountForCell2 = ADDITIONAL_INFORMATION_ROWS; //there are 5 rows in additional information
         XWPFTable additionalInfoSubTable = buildXwpfTable(2);
-        setTableAlignment(additionalInfoSubTable, STJc.CENTER);
+        setTableAlignment(additionalInfoSubTable, TableRowAlign.CENTER);
 
         columnVal = "";
         if (identification.getActAthFirstName() != null) {
@@ -3725,7 +3720,7 @@ public class ExportActivityToWordBuilder {
         private String secTitle;
         private boolean translateTitle;
         private float width = WIDTH;
-        private STJc.Enum align = STJc.LEFT;
+        private TableRowAlign align = TableRowAlign.LEFT;
         private List<ExportSectionHelperRowData> rowData;
 
         ExportSectionHelper(String secTitle, boolean translateTitle) {
@@ -3767,11 +3762,11 @@ public class ExportActivityToWordBuilder {
             return this;
         }
 
-        public STJc.Enum getAlign() {
+        public TableRowAlign getAlign() {
             return align;
         }
 
-        public ExportSectionHelper setAlign(STJc.Enum align) {
+        public ExportSectionHelper setAlign(TableRowAlign align) {
             this.align = align;
             return this;
         }
@@ -4024,10 +4019,8 @@ public class ExportActivityToWordBuilder {
         setRun(run, runStyle, text, addBreak, false);
     }
 
-    public void setTableAlignment(XWPFTable table, STJc.Enum justification) {
-        CTTblPr tblPr = table.getCTTbl().getTblPr();
-        CTJc jc = (tblPr.isSetJc() ? tblPr.getJc() : tblPr.addNewJc());
-        jc.setVal(justification);
+    public void setTableAlignment(XWPFTable table, TableRowAlign justification) {
+        table.setTableAlignment(justification);
     }
 
     private void spanCellsAcrossRow(XWPFTableRow row, int colNum, int span) {

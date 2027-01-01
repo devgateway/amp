@@ -4,6 +4,9 @@ import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.util.JSONTokener;
 import org.apache.poi.hssf.usermodel.*;
+import org.apache.poi.ss.usermodel.BorderStyle;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
@@ -100,14 +103,14 @@ public class ExcelExporter extends Action {
         HSSFFont frowheading = wb.createFont();
         frowheading.setFontName("Arial Unicode MS");
         frowheading.setFontHeightInPoints((short) 8);
-        frowheading.setBoldweight(frowheading.BOLDWEIGHT_BOLD);
+        frowheading.setBold(true);
         HSSFCellStyle rowheading = wb.createCellStyle();
         rowheading.setFont(frowheading);
-        rowheading.setBorderLeft(HSSFCellStyle.BORDER_THIN);
-        rowheading.setBorderRight(HSSFCellStyle.BORDER_THIN);
-        rowheading.setBorderTop(HSSFCellStyle.BORDER_THIN);
-        rowheading.setBorderBottom(HSSFCellStyle.BORDER_THIN);
-        rowheading.setVerticalAlignment(HSSFCellStyle.ALIGN_CENTER);
+        rowheading.setBorderLeft(BorderStyle.THIN);
+        rowheading.setBorderRight(BorderStyle.THIN);
+        rowheading.setBorderTop(BorderStyle.THIN);
+        rowheading.setBorderBottom(BorderStyle.THIN);
+        rowheading.setVerticalAlignment(VerticalAlignment.BOTTOM);
         return rowheading;
     }
 
@@ -115,14 +118,14 @@ public class ExcelExporter extends Action {
         HSSFFont fdataitem = wb.createFont();
         fdataitem.setFontName("Arial Unicode MS");
         fdataitem.setFontHeightInPoints((short) 8);
-        fdataitem.setBoldweight(fdataitem.BOLDWEIGHT_NORMAL);
+        fdataitem.setBold(false);
         HSSFCellStyle dataitem = wb.createCellStyle();
         dataitem.setFont(fdataitem);
-        dataitem.setBorderLeft(HSSFCellStyle.BORDER_THIN);
-        dataitem.setBorderRight(HSSFCellStyle.BORDER_THIN);
-        dataitem.setBorderTop(HSSFCellStyle.BORDER_THIN);
-        dataitem.setBorderBottom(HSSFCellStyle.BORDER_THIN);
-        dataitem.setVerticalAlignment(HSSFCellStyle.ALIGN_RIGHT);
+        dataitem.setBorderLeft(BorderStyle.THIN);
+        dataitem.setBorderRight(BorderStyle.THIN);
+        dataitem.setBorderTop(BorderStyle.THIN);
+        dataitem.setBorderBottom(BorderStyle.THIN);
+        dataitem.setVerticalAlignment(VerticalAlignment.JUSTIFY);
         return dataitem;
     }
 

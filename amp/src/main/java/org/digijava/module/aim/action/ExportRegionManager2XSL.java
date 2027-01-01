@@ -2,8 +2,7 @@ package org.digijava.module.aim.action;
 
 import org.apache.poi.hssf.usermodel.*;
 import org.apache.poi.hssf.util.HSSFColor;
-import org.apache.poi.ss.usermodel.CellStyle;
-import org.apache.poi.ss.usermodel.Font;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.struts.action.*;
 import org.digijava.kernel.translator.TranslatorWorker;
 import org.digijava.module.aim.dbentity.AmpCategoryValueLocations;
@@ -51,12 +50,12 @@ public class ExportRegionManager2XSL extends Action {
             HSSFCellStyle titleCS = wb.createCellStyle();
             wb.createCellStyle();
             titleCS.setWrapText(true);
-            titleCS.setFillForegroundColor(HSSFColor.BROWN.index);
+            titleCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BROWN.getIndex());
             HSSFFont fontHeader = wb.createFont();
             fontHeader.setFontName(HSSFFont.FONT_ARIAL);
             fontHeader.setFontHeightInPoints((short) 10);
-            fontHeader.setBoldweight(Font.BOLDWEIGHT_BOLD);
-            titleCS.setAlignment(CellStyle.ALIGN_CENTER);
+            fontHeader.setBold(true);
+            titleCS.setAlignment(HorizontalAlignment.CENTER);
             titleCS.setFont(fontHeader);
             int rowIndex = 0;
             int cellIndex = 0;

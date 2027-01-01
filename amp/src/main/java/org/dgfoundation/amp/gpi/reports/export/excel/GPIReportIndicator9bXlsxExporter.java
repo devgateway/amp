@@ -6,6 +6,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.streaming.SXSSFSheet;
+import org.apache.poi.ss.usermodel.CellType;
 import org.dgfoundation.amp.ar.MeasureConstants;
 import org.dgfoundation.amp.gpi.reports.GPIReport;
 import org.dgfoundation.amp.gpi.reports.GPIReportConstants;
@@ -143,13 +144,13 @@ public class GPIReportIndicator9bXlsxExporter extends GPIReportXlsxExporter {
     }
 
     @Override
-    public int getCellType(String columnName) {
+    public CellType getCellType(String columnName) {
         switch (columnName) {
             case MeasureConstants.NATIONAL_BUDGET_EXECUTION_PROCEDURES:
             case MeasureConstants.NATIONAL_FINANCIAL_REPORTING_PROCEDURES:
             case MeasureConstants.NATIONAL_AUDITING_PROCEDURES:
             case MeasureConstants.NATIONAL_PROCUREMENT_EXECUTION_PROCEDURES:
-                return Cell.CELL_TYPE_NUMERIC;
+                return CellType.NUMERIC;
         default:
             return super.getCellType(columnName);
         }

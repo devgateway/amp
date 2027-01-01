@@ -4,6 +4,8 @@ import org.apache.log4j.Logger;
 import org.apache.poi.hssf.usermodel.*;
 import org.apache.poi.hssf.util.HSSFColor;
 import org.apache.poi.ss.util.CellRangeAddress;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
 import org.apache.struts.action.ActionMapping;
@@ -58,29 +60,29 @@ public class ExportOrganizationToExcel extends DispatchAction {
         HSSFFont fontHeader = wb.createFont();
         fontHeader.setFontName(HSSFFont.FONT_ARIAL);
         fontHeader.setFontHeightInPoints((short) 14);
-        fontHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        fontHeader.setBold(true);
 
 
         HSSFCellStyle subHeaderCS = wb.createCellStyle();
         subHeaderCS.setWrapText(true);
-        subHeaderCS.setFillForegroundColor(HSSFColor.BLACK.index);
+        subHeaderCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
         HSSFFont fontSubHeader = wb.createFont();
         fontSubHeader.setFontName(HSSFFont.FONT_ARIAL);
         fontSubHeader.setFontHeightInPoints((short) 10);
-        fontSubHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        fontSubHeader.setBold(true);
         subHeaderCS.setFont(fontSubHeader);
-        subHeaderCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
+        subHeaderCS.setVerticalAlignment(VerticalAlignment.TOP);
 
         HSSFCellStyle regularCS = wb.createCellStyle();
         regularCS.setWrapText(true);
-        regularCS.setFillForegroundColor(HSSFColor.BLACK.index);
+        regularCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
         HSSFFont font = wb.createFont();
         font.setFontName(HSSFFont.FONT_ARIAL);
         font.setFontHeightInPoints((short) 10);
-        font.setBoldweight(HSSFFont.BOLDWEIGHT_NORMAL);
+        font.setBold(false);
         regularCS.setFont(font);
-        regularCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
-        regularCS.setAlignment(HSSFCellStyle.ALIGN_LEFT);
+        regularCS.setVerticalAlignment(VerticalAlignment.TOP);
+        regularCS.setAlignment(HorizontalAlignment.LEFT);
         
         HSSFCellStyle style= wb.createCellStyle();
         style.setWrapText(true);
@@ -128,28 +130,28 @@ public class ExportOrganizationToExcel extends DispatchAction {
         HSSFFont fontHeader = wb.createFont();
         fontHeader.setFontName(HSSFFont.FONT_ARIAL);
         fontHeader.setFontHeightInPoints((short) 14);
-        fontHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        fontHeader.setBold(true);
 
         HSSFCellStyle subHeaderCS = wb.createCellStyle();
         subHeaderCS.setWrapText(true);
-        subHeaderCS.setFillForegroundColor(HSSFColor.BLACK.index);
+        subHeaderCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
         HSSFFont fontSubHeader = wb.createFont();
         fontSubHeader.setFontName(HSSFFont.FONT_ARIAL);
         fontSubHeader.setFontHeightInPoints((short) 10);
-        fontSubHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        fontSubHeader.setBold(true);
         subHeaderCS.setFont(fontSubHeader);
-        subHeaderCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
+        subHeaderCS.setVerticalAlignment(VerticalAlignment.TOP);
 
         HSSFCellStyle regularCS = wb.createCellStyle();
         regularCS.setWrapText(true);
-        regularCS.setFillForegroundColor(HSSFColor.BLACK.index);
+        regularCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
         HSSFFont font = wb.createFont();
         font.setFontName(HSSFFont.FONT_ARIAL);
         font.setFontHeightInPoints((short) 10);
-        font.setBoldweight(HSSFFont.BOLDWEIGHT_NORMAL);
+        font.setBold(false);
         regularCS.setFont(font);
-        regularCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
-        regularCS.setAlignment(HSSFCellStyle.ALIGN_LEFT);
+        regularCS.setVerticalAlignment(VerticalAlignment.TOP);
+        regularCS.setAlignment(HorizontalAlignment.LEFT);
 
         HSSFCellStyle style= wb.createCellStyle();
         style.setWrapText(true);
@@ -191,28 +193,28 @@ public class ExportOrganizationToExcel extends DispatchAction {
         HSSFFont fontHeader = wb.createFont();
         fontHeader.setFontName(HSSFFont.FONT_ARIAL);
         fontHeader.setFontHeightInPoints((short) 14);
-        fontHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        fontHeader.setBold(true);
 
         HSSFCellStyle subHeaderCS = wb.createCellStyle();
         subHeaderCS.setWrapText(true);
-        subHeaderCS.setFillForegroundColor(HSSFColor.BLACK.index);
+        subHeaderCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
         HSSFFont fontSubHeader = wb.createFont();
         fontSubHeader.setFontName(HSSFFont.FONT_ARIAL);
         fontSubHeader.setFontHeightInPoints((short) 10);
-        fontSubHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        fontSubHeader.setBold(true);
         subHeaderCS.setFont(fontSubHeader);
-        subHeaderCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
+        subHeaderCS.setVerticalAlignment(VerticalAlignment.TOP);
 
         HSSFCellStyle regularCS = wb.createCellStyle();
         regularCS.setWrapText(true);
-        regularCS.setFillForegroundColor(HSSFColor.BLACK.index);
+        regularCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
         HSSFFont font = wb.createFont();
         font.setFontName(HSSFFont.FONT_ARIAL);
         font.setFontHeightInPoints((short) 10);
-        font.setBoldweight(HSSFFont.BOLDWEIGHT_NORMAL);
+        font.setBold(false);
         regularCS.setFont(font);
-        regularCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
-        regularCS.setAlignment(HSSFCellStyle.ALIGN_LEFT);
+        regularCS.setVerticalAlignment(VerticalAlignment.TOP);
+        regularCS.setAlignment(HorizontalAlignment.LEFT);
 
         // setting width of columns
         sheet.setColumnWidth((short) 0, TITLE_WIDTH);
@@ -268,29 +270,29 @@ public class ExportOrganizationToExcel extends DispatchAction {
         HSSFFont fontHeader = wb.createFont();
         fontHeader.setFontName(HSSFFont.FONT_ARIAL);
         fontHeader.setFontHeightInPoints((short) 14);
-        fontHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        fontHeader.setBold(true);
 
 
         HSSFCellStyle subHeaderCS = wb.createCellStyle();
         subHeaderCS.setWrapText(true);
-        subHeaderCS.setFillForegroundColor(HSSFColor.BLACK.index);
+        subHeaderCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
         HSSFFont fontSubHeader = wb.createFont();
         fontSubHeader.setFontName(HSSFFont.FONT_ARIAL);
         fontSubHeader.setFontHeightInPoints((short) 10);
-        fontSubHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        fontSubHeader.setBold(true);
         subHeaderCS.setFont(fontSubHeader);
-        subHeaderCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
+        subHeaderCS.setVerticalAlignment(VerticalAlignment.TOP);
 
         HSSFCellStyle regularCS = wb.createCellStyle();
         regularCS.setWrapText(true);
-        regularCS.setFillForegroundColor(HSSFColor.BLACK.index);
+        regularCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
         HSSFFont font = wb.createFont();
         font.setFontName(HSSFFont.FONT_ARIAL);
         font.setFontHeightInPoints((short) 10);
-        font.setBoldweight(HSSFFont.BOLDWEIGHT_NORMAL);
+        font.setBold(false);
         regularCS.setFont(font);
-        regularCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
-        regularCS.setAlignment(HSSFCellStyle.ALIGN_LEFT);
+        regularCS.setVerticalAlignment(VerticalAlignment.TOP);
+        regularCS.setAlignment(HorizontalAlignment.LEFT);
 
 
         short rowNum = 0;
@@ -326,34 +328,34 @@ public class ExportOrganizationToExcel extends DispatchAction {
          
          HSSFCellStyle headerCS = wb.createCellStyle();
          headerCS.setWrapText(true);
-         //headerCS.setFillForegroundColor(HSSFColor.BLUE.index);
+         //headerCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLUE.getIndex());
          HSSFFont fontHeader = wb.createFont();
          fontHeader.setFontName(HSSFFont.FONT_ARIAL);
          fontHeader.setFontHeightInPoints((short) 14);
-         fontHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
-         fontHeader.setColor( HSSFColor.BLUE.index );
-         headerCS.setAlignment(HSSFCellStyle.ALIGN_LEFT);
-         headerCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
+         fontHeader.setBold(true);
+         fontHeader.setColor( HSSFColor.HSSFColorPredefined.BLUE.getIndex() );
+         headerCS.setAlignment(HorizontalAlignment.LEFT);
+         headerCS.setVerticalAlignment(VerticalAlignment.TOP);
          headerCS.setFont(fontHeader);
 
          HSSFCellStyle subHeaderCS = wb.createCellStyle();
          subHeaderCS.setWrapText(true);
-         subHeaderCS.setFillForegroundColor(HSSFColor.BLACK.index);
+         subHeaderCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
          HSSFFont fontSubHeader = wb.createFont();
          fontSubHeader.setFontName(HSSFFont.FONT_ARIAL);
          fontSubHeader.setFontHeightInPoints((short) 10);
-         fontSubHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
-         subHeaderCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
+         fontSubHeader.setBold(true);
+         subHeaderCS.setVerticalAlignment(VerticalAlignment.TOP);
          subHeaderCS.setFont(fontSubHeader);
 
          HSSFCellStyle regularCS = wb.createCellStyle();
          regularCS.setWrapText(true);
-         regularCS.setFillForegroundColor(HSSFColor.BLACK.index);
+         regularCS.setFillForegroundColor(HSSFColor.HSSFColorPredefined.BLACK.getIndex());
          HSSFFont font = wb.createFont();
          font.setFontName(HSSFFont.FONT_ARIAL);
          font.setFontHeightInPoints((short) 10);
-         font.setBoldweight(HSSFFont.BOLDWEIGHT_NORMAL);
-         regularCS.setVerticalAlignment(HSSFCellStyle.VERTICAL_TOP);
+         font.setBold(false);
+         regularCS.setVerticalAlignment(VerticalAlignment.TOP);
          regularCS.setFont(font);
          
          int rowNum = 0;

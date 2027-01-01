@@ -8,6 +8,7 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.streaming.SXSSFSheet;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
+import org.apache.poi.ss.usermodel.CellType;
 import org.dgfoundation.amp.ar.view.xls.IntWrapper;
 import org.dgfoundation.amp.currency.ConstantCurrency;
 import org.dgfoundation.amp.newreports.*;
@@ -363,7 +364,7 @@ public class SaikuReportXlsxExporter implements SaikuReportExporter {
     protected Cell createTotalCell(Sheet sheet, Row row, int i, GeneratedReport report, ReportCell rc) {
         Cell cell = null;
         if (i == 0 && report.spec.getColumns().size() > 0) {
-            cell = row.createCell(i, Cell.CELL_TYPE_STRING);
+            cell = row.createCell(i, CellType.STRING);
             String value = TranslatorWorker.translateText("Report Totals");
             cell.setCellValue(value + " (" + report.reportContents.getNrEntities() + ")");
             setMaxColWidth(sheet, cell, i);
@@ -381,11 +382,11 @@ public class SaikuReportXlsxExporter implements SaikuReportExporter {
      * @return
      */
     protected Cell createCell(Sheet sheet, Row row, int i, ReportCell rc) {
-        int cellType = getCellType(rc);
+        CellType cellType = getCellType(rc);
         Cell cell = row.createCell(i, cellType);
-        if (cellType == Cell.CELL_TYPE_NUMERIC) {
+        if (cellType == CellType.NUMERIC) {
             cell.setCellValue(getDoubleValue(rc));
-        } else if (cellType == Cell.CELL_TYPE_STRING) {
+        } else if (cellType == CellType.STRING) {
             cell.setCellValue(getStringValue(rc));
         }
         
@@ -398,10 +399,10 @@ public class SaikuReportXlsxExporter implements SaikuReportExporter {
         Map<Integer, Integer> widths = cachedWidths.get(sheet.getSheetName());
         IntWrapper width = new IntWrapper().inc(10);
         switch (cell.getCellType()) {
-            case Cell.CELL_TYPE_STRING:
+            case STRING:
                 width.set(cell.getStringCellValue().length());
                 break;
-            case Cell.CELL_TYPE_NUMERIC:
+            case NUMERIC:
                 width.set(Double.toString(cell.getNumericCellValue()).length());
                 break;
         }
@@ -410,12 +411,12 @@ public class SaikuReportXlsxExporter implements SaikuReportExporter {
     }
 
 
-    protected int getCellType(ReportCell reportCell) {
+    protected CellType getCellType(ReportCell reportCell) {
         if (reportCell instanceof AmountCell) {
-            return Cell.CELL_TYPE_NUMERIC;
+            return CellType.NUMERIC;
         }
         
-        return Cell.CELL_TYPE_STRING;
+        return CellType.STRING;
     }
     
     protected double getDoubleValue(ReportCell reportCell) {

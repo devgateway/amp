@@ -9,7 +9,7 @@ import org.digijava.module.aim.validator.approval.AllowedApproverConstraint;
 import org.hamcrest.Matcher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Matchers;
+import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
 import javax.validation.ConstraintViolation;
@@ -298,7 +298,7 @@ public class AllowedApproverConstraintTest extends AbstractActivityValidatorTest
 
     private void mockValidation(String gsValue, String ampTeamValue, AmpActivity newActivity, AmpActivity oldActivity) {
         when(FeaturesUtil.getGlobalSettingValue(GlobalSettingsConstants.PROJECTS_VALIDATION)).thenReturn(gsValue);
-        when(DbUtil.getValidationFromTeamAppSettings(Matchers.anyLong())).thenReturn(ampTeamValue);
+        when(DbUtil.getValidationFromTeamAppSettings(ArgumentMatchers.anyLong())).thenReturn(ampTeamValue);
         ActivityValidationContext.getOrThrow().setNewActivity(newActivity);
         ActivityValidationContext.getOrThrow().setOldActivity(oldActivity);
     }

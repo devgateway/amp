@@ -7,6 +7,7 @@ import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.poifs.filesystem.POIFSFileSystem;
+import org.apache.poi.ss.usermodel.CellType;
 import org.apache.struts.action.*;
 import org.apache.struts.upload.FormFile;
 import org.dgfoundation.amp.ar.view.xls.IntWrapper;
@@ -132,11 +133,11 @@ public class ImportExportTranslations extends Action {
                 int rownum=0;
                 HSSFRow row=sheet.createRow(rownum++);
                 IntWrapper columnIdx = new IntWrapper();
-                createCell(row, columnIdx.intValue(), HSSFCell.CELL_TYPE_BLANK, TranslatorWorker.translateText("Key"), currentColumnMaxWidths);
-                createCell(row, columnIdx.inc().intValue(), HSSFCell.CELL_TYPE_BLANK, "en", currentColumnMaxWidths);
-                createCell(row, columnIdx.inc().intValue(), HSSFCell.CELL_TYPE_BLANK, targetLang, currentColumnMaxWidths);
-                createCell(row, columnIdx.inc().intValue(), HSSFCell.CELL_TYPE_BLANK, TranslatorWorker.translateText("Date of creation (en) "), currentColumnMaxWidths);
-                createCell(row, columnIdx.inc().intValue(), HSSFCell.CELL_TYPE_BLANK, TranslatorWorker.translateText("Date of creation ("+targetLang+") "), currentColumnMaxWidths);
+                createCell(row, columnIdx.intValue(), CellType.BLANK, TranslatorWorker.translateText("Key"), currentColumnMaxWidths);
+                createCell(row, columnIdx.inc().intValue(), CellType.BLANK, "en", currentColumnMaxWidths);
+                createCell(row, columnIdx.inc().intValue(), CellType.BLANK, targetLang, currentColumnMaxWidths);
+                createCell(row, columnIdx.inc().intValue(), CellType.BLANK, TranslatorWorker.translateText("Date of creation (en) "), currentColumnMaxWidths);
+                createCell(row, columnIdx.inc().intValue(), CellType.BLANK, TranslatorWorker.translateText("Date of creation ("+targetLang+") "), currentColumnMaxWidths);
                 if( messageGroups!=null) {
                     for(MessageGroup messageGrp:  messageGroups){
                         columnIdx.reset();
@@ -148,7 +149,7 @@ public class ImportExportTranslations extends Action {
                         }
                         
                         row=sheet.createRow(rownum++);
-                        createCell(row, columnIdx.intValue(), HSSFCell.CELL_TYPE_BLANK, messageGrp.getKey(), currentColumnMaxWidths);
+                        createCell(row, columnIdx.intValue(), CellType.BLANK, messageGrp.getKey(), currentColumnMaxWidths);
                         
                         String englishText=null;
                         String targetText=null;
@@ -178,19 +179,19 @@ public class ImportExportTranslations extends Action {
                             logger.error("Can not export key because text is too long: " + messageGrp.getKey());
                             continue;
                         }
-                        createCell(row, columnIdx.inc().intValue(), HSSFCell.CELL_TYPE_BLANK, englishText, currentColumnMaxWidths);
-                        createCell(row, columnIdx.inc().intValue(), HSSFCell.CELL_TYPE_BLANK, targetText, currentColumnMaxWidths);
+                        createCell(row, columnIdx.inc().intValue(), CellType.BLANK, englishText, currentColumnMaxWidths);
+                        createCell(row, columnIdx.inc().intValue(), CellType.BLANK, targetText, currentColumnMaxWidths);
                         
                         if (englishCreationDate != null){
                             String formattedEnglishCreationDate = LocalizationUtil.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Locale.ENGLISH).
                                     format(englishCreationDate);
-                            createCell(row, columnIdx.inc().intValue(), HSSFCell.CELL_TYPE_BLANK, formattedEnglishCreationDate, currentColumnMaxWidths);
+                            createCell(row, columnIdx.inc().intValue(), CellType.BLANK, formattedEnglishCreationDate, currentColumnMaxWidths);
                         }
                         
                         if (targetCreationDate != null) {
                             String formattedTargetCreationDate = LocalizationUtil.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Locale.ENGLISH).
                                     format(targetCreationDate);
-                            createCell(row, columnIdx.inc().intValue(), HSSFCell.CELL_TYPE_BLANK, formattedTargetCreationDate, currentColumnMaxWidths);
+                            createCell(row, columnIdx.inc().intValue(), CellType.BLANK, formattedTargetCreationDate, currentColumnMaxWidths);
                         }
                     }
                 }
@@ -212,7 +213,7 @@ public class ImportExportTranslations extends Action {
         }
     }
     
-    private void createCell(HSSFRow row, int column, int cellType, String value, Map<Integer, Integer> currentColumnMaxWidths) {
+    private void createCell(HSSFRow row, int column, CellType cellType, String value, Map<Integer, Integer> currentColumnMaxWidths) {
         HSSFCell cell = row.createCell(column, cellType);
         
         if (StringUtils.isNotEmpty(value)) {

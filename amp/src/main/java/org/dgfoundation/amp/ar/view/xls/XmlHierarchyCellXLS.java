@@ -24,7 +24,7 @@ import java.util.TreeMap;
 public class XmlHierarchyCellXLS extends XLSExporter {
 
     private static String[] symbols = {"-","*","+","#","="};
-    private static short[] colors = {HSSFColor.BLUE.index,HSSFColor.DARK_GREEN.index,HSSFColor.GREEN.index,HSSFColor.BLUE_GREY.index, HSSFColor.VIOLET.index};
+    private static short[] colors = {HSSFColor.HSSFColorPredefined.BLUE.getIndex(),HSSFColor.HSSFColorPredefined.DARK_GREEN.getIndex(),HSSFColor.HSSFColorPredefined.GREEN.getIndex(),HSSFColor.HSSFColorPredefined.BLUE_GREY.getIndex(), HSSFColor.HSSFColorPredefined.VIOLET.getIndex()};
     private static ThreadLocal<HashMap<String, HSSFFont>> localFontMap = new ThreadLocal<HashMap<String,HSSFFont>>() {
                                                                 @Override 
                                                                 protected HashMap<String,HSSFFont> initialValue() {
@@ -140,7 +140,7 @@ public class XmlHierarchyCellXLS extends XLSExporter {
             }
             result.setColor(colors[level-1]);
             if ( fontType.contains("TITLE") ) 
-                result.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+                result.setBold(true);
             
             fontMap.put(fontType, result);
         }

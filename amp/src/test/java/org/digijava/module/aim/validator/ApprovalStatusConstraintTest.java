@@ -9,7 +9,7 @@ import org.digijava.module.aim.validator.approval.ApprovalStatusConstraint;
 import org.hamcrest.Matcher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Matchers;
+import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
 import javax.validation.ConstraintViolation;
@@ -242,7 +242,7 @@ public class ApprovalStatusConstraintTest extends AbstractActivityValidatorTest<
 
     private void mockValidation(String gsValidation, String teamValidation, AmpActivity activity) {
         when(FeaturesUtil.getGlobalSettingValue(GlobalSettingsConstants.PROJECTS_VALIDATION)).thenReturn(gsValidation);
-        when(DbUtil.getValidationFromTeamAppSettings(Matchers.anyLong())).thenReturn(teamValidation);
+        when(DbUtil.getValidationFromTeamAppSettings(ArgumentMatchers.anyLong())).thenReturn(teamValidation);
         activity.setApprovedBy(ampTeamMember);
         activity.setModifiedBy(ampTeamMember);
         activity.setTeam(ampTeam);

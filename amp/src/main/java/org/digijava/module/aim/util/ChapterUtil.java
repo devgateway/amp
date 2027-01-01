@@ -2,6 +2,7 @@ package org.digijava.module.aim.util;
 
 import org.apache.log4j.Logger;
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
 import org.digijava.kernel.exception.DgException;
 import org.digijava.kernel.persistence.PersistenceManager;
 import org.digijava.module.aim.dbentity.AmpChapter;
@@ -63,9 +64,9 @@ public class ChapterUtil {
     }
 
     public static String getNumberFromCell(Cell c) {
-        if (c.getCellType() == Cell.CELL_TYPE_STRING) {
+        if (c.getCellType() == CellType.STRING) {
             return c.getStringCellValue();
-        } else if (c.getCellType() == Cell.CELL_TYPE_NUMERIC) {
+        } else if (c.getCellType() == CellType.NUMERIC) {
             return df.format(c.getNumericCellValue());
         } else
             throw new RuntimeException("Unsupported Cell Type "

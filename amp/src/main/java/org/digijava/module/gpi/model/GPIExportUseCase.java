@@ -4,7 +4,7 @@ import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanArrayDataSource;
 import net.sf.jasperreports.engine.design.JRDesignParameter;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
-import net.sf.jasperreports.engine.export.JRXlsExporter;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
 import net.sf.jasperreports.engine.export.JRXlsExporterParameter;
 import org.apache.struts.action.ActionServlet;
 import org.digijava.kernel.request.Site;
@@ -64,9 +64,9 @@ public class GPIExportUseCase {
                 exporter = new JRPdfExporter();
             }
             if (type.equalsIgnoreCase("XLS")) {
-                response.setHeader("Content-Disposition", ResponseUtil.encodeContentDispositionForDownload(request, "GPI" + reportCode + ".xls"));
-                response.setContentType("application/vnd.ms-excel");
-                exporter = new JRXlsExporter();
+                response.setHeader("Content-Disposition", ResponseUtil.encodeContentDispositionForDownload(request, "GPI" + reportCode + ".xlsx"));
+                response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+                exporter = new JRXlsxExporter();
                 exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.FALSE);
                 exporter.setParameter(JRXlsExporterParameter.MAXIMUM_ROWS_PER_SHEET, new Integer("-1"));
                 exporter.setParameter(JRXlsExporterParameter.IS_COLLAPSE_ROW_SPAN, Boolean.FALSE);

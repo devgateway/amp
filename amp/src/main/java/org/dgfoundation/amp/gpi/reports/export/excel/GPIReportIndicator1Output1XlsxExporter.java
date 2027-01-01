@@ -369,7 +369,7 @@ public class GPIReportIndicator1Output1XlsxExporter extends GPIReportXlsxExporte
     }
     
     @Override
-    public int getCellType(String columnName) {
+    public CellType getCellType(String columnName) {
         switch(columnName) {
             case GPIReportConstants.GPI_1_Q1:
             case ColumnConstants.GPI_1_Q6:
@@ -377,7 +377,7 @@ public class GPIReportIndicator1Output1XlsxExporter extends GPIReportXlsxExporte
             case ColumnConstants.GPI_1_Q8:
             case ColumnConstants.GPI_1_Q9:
             case ColumnConstants.GPI_1_Q10:
-                return Cell.CELL_TYPE_NUMERIC;
+                return CellType.NUMERIC;
             default:
                 return super.getCellType(columnName);
         }

@@ -186,9 +186,9 @@ public class GPIReportXlsxExporter implements GPIReportExporter {
      * @return
      */
     public Cell createCell(GPIReport report, Sheet sheet, Row row, int i, String columnName, String value) {
-        int cellType = getCellType(columnName);
+        CellType cellType = getCellType(columnName);
         Cell cell = row.createCell(i, cellType);
-        if (cellType == Cell.CELL_TYPE_NUMERIC) {
+        if (cellType == CellType.NUMERIC) {
             DecimalFormat df = report.getSpec().getSettings().getCurrencyFormat();
             double val = 0;
             try {
@@ -197,7 +197,7 @@ public class GPIReportXlsxExporter implements GPIReportExporter {
                 logger.error(e.getMessage(), e);
             }
             cell.setCellValue(val);
-        } else if (cellType == Cell.CELL_TYPE_STRING) {
+        } else if (cellType == CellType.STRING) {
             cell.setCellValue(value);
         }
         
@@ -216,7 +216,7 @@ public class GPIReportXlsxExporter implements GPIReportExporter {
         Map<Integer, Integer> widths = cachedWidths.get(sheet.getSheetName());
         IntWrapper width = new IntWrapper().inc(10);
         switch (cell.getCellType()) {
-            case Cell.CELL_TYPE_NUMERIC:
+            case NUMERIC:
                 width.set(Double.toString(cell.getNumericCellValue()).length());
                 break;
             default:
@@ -227,8 +227,8 @@ public class GPIReportXlsxExporter implements GPIReportExporter {
         widths.compute(i, (k, v) -> v == null ? width.value : v < width.value ? width.value : v);
     }
 
-    public int getCellType(String columnName) {
-        return Cell.CELL_TYPE_STRING;
+    public CellType getCellType(String columnName) {
+        return CellType.STRING;
     }
     
     protected boolean hasSpecificStyle(String columnName) {

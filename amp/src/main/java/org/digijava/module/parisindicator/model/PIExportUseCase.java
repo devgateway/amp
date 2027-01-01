@@ -3,7 +3,7 @@ package org.digijava.module.parisindicator.model;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanArrayDataSource;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
-import net.sf.jasperreports.engine.export.JRXlsExporter;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
 import net.sf.jasperreports.engine.export.JRXlsExporterParameter;
 import org.apache.struts.action.ActionServlet;
 import org.digijava.kernel.request.Site;
@@ -92,9 +92,9 @@ public class PIExportUseCase {
                 exporter = new JRPdfExporter();
             }
             if (type.equalsIgnoreCase("XLS")) {
-                response.setHeader("Content-Disposition", ResponseUtil.encodeContentDispositionForDownload(request, "ParisIndicator" + reportCode + ".xls"));
-                response.setContentType("application/vnd.ms-excel");
-                exporter = new JRXlsExporter();
+                response.setHeader("Content-Disposition", ResponseUtil.encodeContentDispositionForDownload(request, "ParisIndicator" + reportCode + ".xlsx"));
+                response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+                exporter = new JRXlsxExporter();
             }
             exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
             ServletOutputStream servletOutputStream = response.getOutputStream();

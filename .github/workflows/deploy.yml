@@ -181,7 +181,7 @@ jobs:
       - name: Set up JDK for Maven
         uses: actions/setup-java@v4
         with:
-          java-version: '11'
+          java-version: '21'
           distribution: 'temurin'
           # Note: Maven cache is not needed here since Maven runs inside Docker
           # Docker build uses its own Maven cache via --mount=type=cache,target=/root/.m2

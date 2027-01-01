@@ -165,10 +165,10 @@ public class IndicatorImporter {
         String value = null;
         if (cell != null) {
             switch (cell.getCellType()) {
-                case Cell.CELL_TYPE_STRING:
+                case STRING:
                     value = (cell.getStringCellValue() != null && cell.getStringCellValue().trim().equals("")) ? null : cell.getStringCellValue();
                     break;
-                case Cell.CELL_TYPE_NUMERIC:
+                case NUMERIC:
                     value = "" + cell.getNumericCellValue();
                     break;
             }

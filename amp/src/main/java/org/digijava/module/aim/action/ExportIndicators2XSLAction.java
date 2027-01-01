@@ -83,19 +83,19 @@ public class ExportIndicators2XSLAction extends Action {
 
         
         HSSFCellStyle csHeader = wb.createCellStyle();
-        csHeader.setFillBackgroundColor(HSSFColor.BROWN.index);
+        csHeader.setFillBackgroundColor(HSSFColor.HSSFColorPredefined.BROWN.getIndex());
         HSSFFont font = wb.createFont();
         font.setFontName(HSSFFont.FONT_ARIAL);
         font.setFontHeightInPoints((short)12);          
-        font.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        font.setBold(true);
         csHeader.setFont(font);             
 
         HSSFCellStyle csSubHeader = wb.createCellStyle();
-        csSubHeader.setFillBackgroundColor(HSSFColor.BROWN.index);
+        csSubHeader.setFillBackgroundColor(HSSFColor.HSSFColorPredefined.BROWN.getIndex());
         HSSFFont fontSubHeader = wb.createFont();
         fontSubHeader.setFontName(HSSFFont.FONT_ARIAL);
         //fontSubHeader.setFontHeightInPoints((short)12);           
-        fontSubHeader.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        fontSubHeader.setBold(true);
         csSubHeader.setFont(fontSubHeader);             
 
         

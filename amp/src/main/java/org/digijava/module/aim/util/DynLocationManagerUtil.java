@@ -1120,7 +1120,7 @@ public class DynLocationManagerUtil {
 
     private static String getValue(Cell cell) {
         if (cell != null) {
-            if (cell.getCellType() == Cell.CELL_TYPE_NUMERIC) {
+            if (cell.getCellType() == CellType.NUMERIC) {
                 return "" + cell.getNumericCellValue();
             }
             return cell.getStringCellValue();

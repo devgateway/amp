@@ -9,6 +9,7 @@ import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.DateUtil;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.CellType;
 import org.dgfoundation.amp.ar.ARUtil;
 import org.digijava.kernel.ampapi.endpoints.activity.ActivityImportRules;
 import org.digijava.kernel.ampapi.endpoints.activity.ActivityInterchangeUtils;
@@ -210,13 +211,13 @@ public class ImporterUtil {
 
     public static String getStringValueFromCell(Cell cell, boolean nullable) {
         try {
-            if (cell.getCellType() == Cell.CELL_TYPE_NUMERIC) {
+            if (cell.getCellType() == CellType.NUMERIC) {
                 return String.valueOf(cell.getNumericCellValue());
             }
-            if (cell.getCellType() == Cell.CELL_TYPE_BOOLEAN) {
+            if (cell.getCellType() == CellType.BOOLEAN) {
                 return String.valueOf(cell.getBooleanCellValue());
             }
-            if (cell.getCellType() == Cell.CELL_TYPE_FORMULA) {
+            if (cell.getCellType() == CellType.FORMULA) {
                 return String.valueOf(cell.getCellFormula());
             }
             return cell.getStringCellValue();
@@ -228,7 +229,7 @@ public class ImporterUtil {
 
     public static Number getNumericValueFromCell(Cell cell) {
         try {
-            if (cell.getCellType() == Cell.CELL_TYPE_STRING) {
+            if (cell.getCellType() == CellType.STRING) {
                 String raw = cell.getStringCellValue().trim().replace(",", "");
                 if (!raw.isEmpty()) {
                     return Double.parseDouble(raw);
@@ -256,7 +257,7 @@ public class ImporterUtil {
         SimpleDateFormat outputFormat = new SimpleDateFormat("yyyy-MM-dd");
 
         try {
-            cell.setCellType(Cell.CELL_TYPE_STRING);
+            cell.setCellType(CellType.STRING);
             String rawValue = cell.getStringCellValue().trim();
 
             if (rawValue.isEmpty()) {
@@ -3162,7 +3163,7 @@ public class ImporterUtil {
             return Double.NaN;
         }
         try {
-            if (cell.getCellType() == Cell.CELL_TYPE_NUMERIC) {
+            if (cell.getCellType() == CellType.NUMERIC) {
                 double v = cell.getNumericCellValue();
                 if (ImporterConstants.ACTUAL_VALUE.equals(fieldName)) logger.info("parseDoubleFromConfig: ACTUAL_VALUE from numeric cell col='{}' value={}", key, v);
                 return v;

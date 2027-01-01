@@ -8,7 +8,6 @@ import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
-import org.apache.wicket.model.util.WildcardListModel;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
 import org.dgfoundation.amp.onepager.components.FundingListEditor;
 import org.dgfoundation.amp.onepager.components.ListEditorRemoveButton;
@@ -69,7 +68,7 @@ public class AmpDonorDisbOrdersFormTableFeature extends
                 item.add(new AmpSelectFieldPanel<IPAContract>("contract",
                         new PropertyModel<IPAContract>(item.getModel(),
                                 "contract"),
-                        new WildcardListModel<IPAContract>(contractList),
+                        (IModel) Model.ofList(contractList),
                         "Contract", false, true, null, false));
 
                 AmpCheckBoxFieldPanel rejected = new AmpCheckBoxFieldPanel(

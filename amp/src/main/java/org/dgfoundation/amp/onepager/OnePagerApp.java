@@ -3,9 +3,12 @@
  */
 package org.dgfoundation.amp.onepager;
 
-import net.ftlines.wicketsource.WicketSource;
+import org.apache.wicket.resource.JQueryResourceReference;
+import org.apache.wicket.coop.CrossOriginOpenerPolicyConfiguration.CoopMode;
+import org.apache.wicket.coep.CrossOriginEmbedderPolicyConfiguration.CoepMode;
 import org.apache.log4j.Logger;
 import org.apache.wicket.*;
+import org.apache.wicket.ajax.AbstractDefaultAjaxBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxCallListener;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
@@ -71,7 +74,6 @@ public class OnePagerApp extends AuthenticatedWebApplication {
 
         if (RuntimeConfigurationType.DEVELOPMENT.equals(configurationType)) {
             //enable Wicket-Source if we are in development mode
-            WicketSource.configure(this);
             IS_DEVELOPMENT_MODE = true;
         }
 
@@ -172,11 +174,15 @@ public class OnePagerApp extends AuthenticatedWebApplication {
         addSpringCsrfTokenToWicketAjax();
         addWicketCsrfProtection();
 
+        configureWicket9Defaults();
+
         // Browser hardening headers (X-Frame-Options, Content-Security-Policy, HSTS, etc.)
         // are now applied globally by SecurityHeadersFilter registered in web.xml, so no
         // per-cycle header injection is needed here.
 
-        setHeaderResponseDecorator(new IHeaderResponseDecorator() {
+        // Runs before Wicket's own resource aggregation, as it did in Wicket 6. Don't use setHeaderResponseDecorator():
+        // it removes the aggregation, and with it the ordering of scripts.
+        getHeaderResponseDecorators().addPostProcessingDecorator(new IHeaderResponseDecorator() {
             @Override
             public IHeaderResponse decorate(IHeaderResponse response) {
                 return new DecoratingHeaderResponse(response) {
@@ -200,10 +206,24 @@ public class OnePagerApp extends AuthenticatedWebApplication {
         });
     }
 
+    /**
+     * Keeps the behavior AMP relied on in Wicket 6, where Wicket 9 has different defaults.
+     */
+    private void configureWicket9Defaults() {
+        // SecurityHeadersFilter already sends a Content-Security-Policy. Wicket's own one would replace it and block
+        // the inline scripts and styles used by the activity form.
+        getCspSettings().blocking().disabled();
+        // The location picker of the activity form is a popup that talks to the page which opened it.
+        getSecuritySettings().setCrossOriginOpenerPolicyConfiguration(CoopMode.DISABLED);
+        getSecuritySettings().setCrossOriginEmbedderPolicyConfiguration(CoepMode.DISABLED);
+        // The scripts and plugins of the activity form were written for jQuery 1. Wicket 9 defaults to jQuery 3.
+        getJavaScriptLibrarySettings().setJQueryReference(JQueryResourceReference.getV1());
+    }
+
     private void addSpringCsrfTokenToWicketAjax() {
-        getAjaxRequestTargetListeners().add(new AjaxRequestTarget.AbstractListener() {
+        getAjaxRequestTargetListeners().add(new AjaxRequestTarget.IListener() {
             @Override
-            public void updateAjaxAttributes(AjaxRequestAttributes attributes) {
+            public void updateAjaxAttributes(AbstractDefaultAjaxBehavior behavior, AjaxRequestAttributes attributes) {
                 CsrfToken token = getCurrentSpringCsrfToken();
                 if (token == null) {
                     return;

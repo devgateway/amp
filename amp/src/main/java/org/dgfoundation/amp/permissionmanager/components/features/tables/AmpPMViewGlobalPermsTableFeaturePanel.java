@@ -8,7 +8,6 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.PageableListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -56,7 +55,7 @@ public class AmpPMViewGlobalPermsTableFeaturePanel extends AmpFormTableFeaturePa
     public AmpPMViewGlobalPermsTableFeaturePanel(String id,final IModel<Set<Permission>> permissionsSetModel, String fmName, boolean hideLeadingNewLine) throws Exception {
         super(id, permissionsSetModel, fmName, hideLeadingNewLine);
         // TODO Auto-generated constructor stub
-        AbstractReadOnlyModel<List<Permission>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(permissionsSetModel);
+        IModel<List<Permission>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(permissionsSetModel);
         
         list = new PageableListView<Permission>("globalPermsList", listModel, 5) {
             private static final long serialVersionUID = 7218457979728871528L;

@@ -3,6 +3,7 @@
  */
 package org.dgfoundation.amp.onepager.util;
 
+import java.io.Serializable;
 import org.apache.wicket.behavior.AttributeAppender;
 import org.apache.wicket.model.IModel;
 
@@ -25,7 +26,7 @@ public class AttributePrepender extends AttributeAppender{
     }
 
     @Override
-    protected String newValue(String currentValue, String replacementValue) {
+    protected Serializable newValue(String currentValue, String replacementValue) {
         // swap currentValue and replacementValue in the call to the concatenator
         return super.newValue(replacementValue, currentValue);
     }

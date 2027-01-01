@@ -99,7 +99,7 @@ public class AmpBudgetClassificationField extends AmpFieldPanel {
                 new BudgetClassificationProxyModel(budgetOrganizationModel, "ampOrgId", budgetOrgs), 
                 budgetOrgs, new ChoiceRenderer("name", "ampOrgId")); 
         budgetOrganization.setOutputMarkupId(true);
-        budgetOrganization.add(new AjaxFormComponentUpdatingBehavior("onchange"){
+        budgetOrganization.add(new AjaxFormComponentUpdatingBehavior("change"){
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 Long orgId = budgetOrganizationModel.getObject();
@@ -114,7 +114,7 @@ public class AmpBudgetClassificationField extends AmpFieldPanel {
         DropDownChoice budgetSector = new DropDownChoice("sector", 
                 new BudgetClassificationProxyModel(budgetSectorModel, "idsector", budgetSectors), 
                 budgetSectors, new ChoiceRenderer("sectorname", "idsector")); 
-        budgetSector.add(new AjaxFormComponentUpdatingBehavior("onchange") {
+        budgetSector.add(new AjaxFormComponentUpdatingBehavior("change") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 Long sectorId = budgetSectorModel.getObject();

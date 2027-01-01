@@ -6,7 +6,6 @@ package org.dgfoundation.amp.onepager.components.features.sections;
 
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.components.AmpComponentPanel;
@@ -66,7 +65,7 @@ public class AmpRegionalFundingFormSectionFeature extends
          * The following readonly model creates a set of the
          * AmpCategoryValueLocations
          */
-        AbstractReadOnlyModel<List<AmpCategoryValueLocations>> listModel = new AbstractReadOnlyModel<List<AmpCategoryValueLocations>>() {
+        IModel<List<AmpCategoryValueLocations>> listModel = new IModel<List<AmpCategoryValueLocations>>() {
             @Override
             public List<AmpCategoryValueLocations> getObject() {
                 Set<AmpCategoryValueLocations> s = new HashSet<AmpCategoryValueLocations>();

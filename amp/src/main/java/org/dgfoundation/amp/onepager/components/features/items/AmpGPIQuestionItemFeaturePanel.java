@@ -1,12 +1,12 @@
 package org.dgfoundation.amp.onepager.components.features.items;
 
+import org.apache.wicket.markup.html.form.ChoiceRenderer;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.IChoiceRenderer;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.components.features.AmpFeaturePanel;
@@ -39,7 +39,7 @@ public class AmpGPIQuestionItemFeaturePanel extends AmpFeaturePanel<AmpGPISurvey
             }
         }
         
-        final AbstractReadOnlyModel<List<AmpGPISurveyQuestion>> listModel = new AbstractReadOnlyModel<List<AmpGPISurveyQuestion>>() {
+        final IModel<List<AmpGPISurveyQuestion>> listModel = new IModel<List<AmpGPISurveyQuestion>>() {
             private static final long serialVersionUID = 3706184421451839215L;
 
             @Override
@@ -99,7 +99,7 @@ public class AmpGPIQuestionItemFeaturePanel extends AmpFeaturePanel<AmpGPISurvey
                 item.add(indName);
                 indName.setVisible(false);*/
                 
-                IChoiceRenderer renderer = new IChoiceRenderer() {
+                IChoiceRenderer renderer = new ChoiceRenderer() {
                     public Object getDisplayValue(Object object) {
                         return object != null ? TranslatorWorker.translateText(object.toString()) : "";
                     }

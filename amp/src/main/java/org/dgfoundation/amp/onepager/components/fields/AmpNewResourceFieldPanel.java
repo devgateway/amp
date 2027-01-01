@@ -4,6 +4,7 @@
  */
 package org.dgfoundation.amp.onepager.components.fields;
 
+import org.dgfoundation.amp.onepager.components.upload.FileItemModel;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Session;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -12,11 +13,10 @@ import org.apache.wicket.behavior.AttributeAppender;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.Form;
-import org.apache.wicket.markup.html.form.upload.FileUpload;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
-import org.apache.wicket.util.upload.FileItem;
+import org.apache.commons.fileupload.FileItem;
 import org.dgfoundation.amp.onepager.AmpAuthWebSession;
 import org.dgfoundation.amp.onepager.OnePagerConst;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -105,7 +105,7 @@ public class AmpNewResourceFieldPanel<T> extends AmpFeaturePanel {
         String activityId = "new";
         if (model.getObject().getAmpActivityId() != null)
             activityId = Long.toString(model.getObject().getAmpActivityId());
-        final Model<FileItem> fileItemModel = new Model<FileItem>();
+        final IModel<FileItem> fileItemModel = new FileItemModel();
         FileUploadPanel fileUpload = new FileUploadPanel("file",activityId, fileItemModel);
 
         final AmpTextFieldPanel<String> webLink = new AmpTextFieldPanel<String>("webLink", 
@@ -132,7 +132,7 @@ public class AmpNewResourceFieldPanel<T> extends AmpFeaturePanel {
             protected void onSubmit() {
                 TemporaryActivityDocument tmp = td.getObject();
                 if (fileItemModel.getObject() != null)
-                    tmp.setFile(new FileUpload(fileItemModel.getObject()));
+                    tmp.setFile(fileItemModel.getObject());
 
                 if (updateVisibility(td.getObject(), resourceIsURL)) {
                     if (tmp.getFile() != null){
@@ -199,7 +199,7 @@ public class AmpNewResourceFieldPanel<T> extends AmpFeaturePanel {
             protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
                 TemporaryDocument tmp = td.getObject();
                 if (fileItemModel.getObject() != null)
-                    tmp.setFile(new FileUpload(fileItemModel.getObject()));
+                    tmp.setFile(fileItemModel.getObject());
                 target.add(name);
                 target.add(desc);
                 target.add(note);

@@ -3,7 +3,6 @@
  */
 package org.dgfoundation.amp.onepager.models;
 
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.digijava.module.aim.dbentity.AmpActivityVersion;
 import org.digijava.module.aim.dbentity.AmpOrgRole;
@@ -18,7 +17,7 @@ import java.util.TreeSet;
  * @author mihai
  *read the list of roles from Related Organizations page, and create a unique Set with the roles chosen
  */
-public class AmpRelatedRolesModel extends AbstractReadOnlyModel<List<AmpRole>> {
+public class AmpRelatedRolesModel implements IModel<List<AmpRole>> {
     
     private IModel<AmpActivityVersion> am;
     private String[] roleFilter;
@@ -29,7 +28,7 @@ public class AmpRelatedRolesModel extends AbstractReadOnlyModel<List<AmpRole>> {
     }
 
     /* (non-Javadoc)
-     * @see org.apache.wicket.model.AbstractReadOnlyModel#getObject()
+     * @see org.apache.wicket.model.IModel#getObject()
      */
     @Override
     public List<AmpRole> getObject() {

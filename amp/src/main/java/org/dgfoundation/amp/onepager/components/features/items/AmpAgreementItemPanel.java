@@ -68,6 +68,7 @@ public class AmpAgreementItemPanel extends AmpFieldPanel<AmpFunding>{
         AmpDeleteLinkField deleteAgreement = new AmpDeleteLinkField("deleteAgreement", "Delete Agreement") {
             @Override
             protected void onConfigure() {
+                super.onConfigure();
                 if (agreement.getObject() == null)
                     this.setVisibilityAllowed(false);
                 else

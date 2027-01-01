@@ -83,10 +83,7 @@ public class AmpCommentPanel extends AmpFieldPanel {
                 " if (this.value=='') this.value='" + trnAddComment + "';"));
 
         String keypress = "var kc=event.keyCode; if (kc==27) {this.blur();} else if (kc!=13) { return true; } else {this.nextSibling.click(); this.blur(); return false;}";
-        addComment.add(new AttributeModifier("onkeypress",
-                "if (Wicket.Browser.isSafari()) { return; };" + keypress));
-        addComment.add(new AttributeModifier("onkeydown",
-                "if (!Wicket.Browser.isSafari()) { return; };" + keypress));
+        addComment.add(new AttributeModifier("onkeydown", keypress));
 
         form.add(addComment);
         
@@ -247,7 +244,7 @@ public class AmpCommentPanel extends AmpFieldPanel {
         // hidden submit link to submit the new comment
         AmpIndicatingAjaxSubmitLink asl = new AmpIndicatingAjaxSubmitLink("addCommentButton") {
             @Override
-            protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
+            protected void onSubmit(AjaxRequestTarget target) {
                 if (trnAddCommentModel.getObject() != null){
                     AmpComments c = new AmpComments();
                     c.setAmpFieldId(field);
@@ -272,7 +269,7 @@ public class AmpCommentPanel extends AmpFieldPanel {
             }
 
             @Override
-            protected void onError(AjaxRequestTarget target, Form<?> form) {
+            protected void onError(AjaxRequestTarget target) {
             }
         };
         form.add(asl);

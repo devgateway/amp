@@ -25,7 +25,7 @@ public class AmpStyledSelectFieldPanel<T> extends AmpFieldPanel<T> {
 
         SelectOptions<T> options = new SelectOptions<T>("options", choicesList, renderer) {
             @Override
-            protected SelectOption<T> newOption(String text, IModel<? extends T> model) {
+            protected SelectOption<T> newOption(String text, IModel<T> model) {
                 SelectOption<T> option = super.newOption(text, model);
                 customizeOption(option, text, model);
                 option.setEnabled(optionIsEnabled(model));

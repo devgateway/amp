@@ -15,12 +15,17 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 
 import java.util.*;
+import java.util.function.BiFunction;
 
 /**
  * @author dan
  *
  */
 public class AmpPMObjectVisibilitySearchModel extends AbstractAmpAutoCompleteModel<AmpObjectVisibility> {
+
+    private static final String KEY_SEPARATOR = "-";
+    private static final List<Class<? extends AmpObjectVisibility>> TYPES = Arrays.asList(
+            AmpModulesVisibility.class, AmpFeaturesVisibility.class, AmpFieldsVisibility.class);
 
     private Session session;
     
@@ -68,6 +73,38 @@ public class AmpPMObjectVisibilitySearchModel extends AbstractAmpAutoCompleteMod
 //          throw new RuntimeException(e);
 //      }
 //  }
+
+    /**
+     * The results are modules, features and fields, and these share id values. The key has the type too, so that it
+     * identifies one result.
+     */
+    public static String getKey(AmpObjectVisibility object) {
+        for (Class<? extends AmpObjectVisibility> type : TYPES) {
+            if (type.isInstance(object)) {
+                return type.getSimpleName() + KEY_SEPARATOR + object.getId();
+            }
+        }
+        throw new IllegalArgumentException("Not a module, feature or field: " + object);
+    }
+
+    /**
+     * @param key a value returned by {@link #getKey(AmpObjectVisibility)}
+     * @param loader loads an object by type and id
+     * @return the object, or null if the key is malformed or the object no longer exists
+     */
+    public static AmpObjectVisibility findByKey(String key,
+            BiFunction<Class<? extends AmpObjectVisibility>, Long, AmpObjectVisibility> loader) {
+        String[] parts = key == null ? new String[0] : key.split(KEY_SEPARATOR);
+        if (parts.length != 2 || !parts[1].matches("\\d{1,18}")) {
+            return null;
+        }
+        for (Class<? extends AmpObjectVisibility> type : TYPES) {
+            if (type.getSimpleName().equals(parts[0])) {
+                return loader.apply(type, Long.valueOf(parts[1]));
+            }
+        }
+        return null;
+    }
 
     @Override
     protected Collection<AmpObjectVisibility> load() {

@@ -2,7 +2,7 @@ package org.dgfoundation.amp.onepager.components.upload;
 
 import org.apache.log4j.Logger;
 import org.apache.wicket.model.IModel;
-import org.apache.wicket.util.upload.FileItem;
+import org.apache.commons.fileupload.FileItem;
 
 import java.io.IOException;
 

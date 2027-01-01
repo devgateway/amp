@@ -5,8 +5,6 @@ package org.dgfoundation.amp.permissionmanager.components.features.sections;
 
 import org.apache.wicket.ajax.IAjaxIndicatorAware;
 import org.apache.wicket.extensions.ajax.markup.html.AjaxIndicatorAppender;
-import org.apache.wicket.extensions.markup.html.tree.AbstractTree;
-import org.apache.wicket.extensions.markup.html.tree.BaseTree;
 import org.apache.wicket.markup.html.TransparentWebMarkupContainer;
 import org.apache.wicket.model.IModel;
 import org.dgfoundation.amp.permissionmanager.components.features.models.AmpPMCheckBoxTree;
@@ -19,7 +17,7 @@ import javax.swing.tree.TreeModel;
  */
 public class AmpPMTreeVisibilityFieldPermission extends AmpPMBaseTreePanel implements IAjaxIndicatorAware  {
 
-    private BaseTree tree;
+    private AmpPMCheckBoxTree tree;
     private final AjaxIndicatorAppender indicatorAppender = new AjaxIndicatorAppender();
     private TransparentWebMarkupContainer loadingIcon;
     
@@ -35,10 +33,8 @@ public class AmpPMTreeVisibilityFieldPermission extends AmpPMBaseTreePanel imple
     public AmpPMTreeVisibilityFieldPermission(String id, IModel<TreeModel> iTreeModel, String fmName) {
         super(id, iTreeModel, fmName);
         
-        tree = new AmpPMCheckBoxTree("tree", iTreeModel.getObject());
-        tree.getTreeState().setAllowSelectMultiple(true);
+        tree = new AmpPMCheckBoxTree("tree", iTreeModel);
         add(tree);
-        tree.getTreeState().collapseAll();
         
         loadingIcon= new TransparentWebMarkupContainer("loadingIcon");
         loadingIcon.setOutputMarkupId(true);
@@ -47,16 +43,16 @@ public class AmpPMTreeVisibilityFieldPermission extends AmpPMBaseTreePanel imple
     }
 
 
-    public void refreshTree(IModel<TreeModel> iTreeModel){
-        tree.setModelObject(iTreeModel.getObject());
-        tree.invalidateAll();
+    /** Shows the tree now held by the model given to the constructor, collapsed. */
+    public void refreshTree() {
+        tree.collapseAll();
     }
 
     /* (non-Javadoc)
      * @see org.dgfoundation.amp.permissionmanager.components.features.sections.AmpPMBaseTreePanel#getTree()
      */
     @Override
-    protected AbstractTree getTree() {
+    protected AmpPMCheckBoxTree getTree() {
         // TODO Auto-generated method stub
         return tree;
     }

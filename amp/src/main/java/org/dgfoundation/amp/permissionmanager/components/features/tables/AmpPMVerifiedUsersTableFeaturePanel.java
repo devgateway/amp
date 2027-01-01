@@ -8,7 +8,6 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.PageableListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
 import org.dgfoundation.amp.onepager.components.features.tables.AmpFormTableFeaturePanel;
@@ -45,7 +44,7 @@ public class AmpPMVerifiedUsersTableFeaturePanel extends AmpFormTableFeaturePane
     public AmpPMVerifiedUsersTableFeaturePanel(String id,final IModel<Set<User>> usersSetModel, String fmName, boolean hideLeadingNewLine) throws Exception {
         super(id, usersSetModel, fmName, hideLeadingNewLine);
 
-        final AbstractReadOnlyModel<List<User>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(usersSetModel);
+        final IModel<List<User>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(usersSetModel);
         
         list = new PageableListView<User>("verifiedUsersList", listModel, 5) {
             private static final long serialVersionUID = 7218457979728871528L;

@@ -54,7 +54,7 @@ public class AmpActivityBudgetField extends AmpFieldPanel {
 
         final String[] budgetElements = new String[] {"No answer", "Off", "On", "Treasury"};
         DropDownChoice budgetDD = new DropDownChoice("choice", new ActivityBudgetModel(model, budgetElements), Arrays.asList(budgetElements), new TranslatedChoiceRenderer<String>()); 
-        budgetDD.add(new AjaxFormComponentUpdatingBehavior("onchange") {
+        budgetDD.add(new AjaxFormComponentUpdatingBehavior("change") {
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 Integer obj = (Integer) model.getObject();

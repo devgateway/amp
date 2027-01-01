@@ -10,7 +10,6 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -52,7 +51,7 @@ public class AmpContractOrganizationsSubsectionFeature extends
         if (orgs.getObject() == null)
             orgs.setObject(new HashSet<AmpOrganisation>());
         
-        AbstractReadOnlyModel<List<AmpOrganisation>> listModel = OnePagerUtil
+        IModel<List<AmpOrganisation>> listModel = OnePagerUtil
                 .getReadOnlyListModelFromSetModel(orgs);
 
         final ListView<AmpOrganisation> list = new ListView<AmpOrganisation>("list", listModel) {

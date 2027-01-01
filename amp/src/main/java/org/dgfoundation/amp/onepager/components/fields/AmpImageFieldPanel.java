@@ -1,5 +1,6 @@
 package org.dgfoundation.amp.onepager.components.fields;
 
+import org.dgfoundation.amp.onepager.components.upload.FileItemModel;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxEventBehavior;
@@ -18,7 +19,7 @@ import org.apache.wicket.markup.html.panel.FeedbackPanel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
-import org.apache.wicket.util.upload.FileItem;
+import org.apache.commons.fileupload.FileItem;
 import org.dgfoundation.amp.onepager.components.AmpComponentPanel;
 import org.dgfoundation.amp.onepager.components.upload.ImageUploadValidationBehavior;
 import org.dgfoundation.amp.onepager.translation.TranslatorUtil;
@@ -46,7 +47,7 @@ public class AmpImageFieldPanel extends AmpFieldPanel<AmpProjectThumbnail> {
         final String[] activityId = {"new"};
         if (am.getObject().getAmpActivityId() != null)
             activityId[0] = Long.toString(am.getObject().getAmpActivityId());
-        final IModel<FileItem> fileItemModel = new Model<FileItem>();
+        final IModel<FileItem> fileItemModel = new FileItemModel();
 
 
 

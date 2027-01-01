@@ -10,7 +10,6 @@ import org.apache.wicket.ajax.AbstractAjaxTimerBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.Request;
 import org.apache.wicket.request.flow.RedirectToUrlException;
@@ -97,7 +96,7 @@ public class OnePager extends AmpHeaderFooter {
         };
     public static final AtomicBoolean savedSections = new AtomicBoolean(false);
     public static final List<OnepagerSection> sectionsList = Collections.synchronizedList(loadPositions());
-    protected AbstractReadOnlyModel<List<AmpComponentPanel>> listModel;
+    protected IModel<List<AmpComponentPanel>> listModel;
     private Component editLockRefresher;
     private AbstractAjaxTimerBehavior timer;
     public Component getEditLockRefresher() {
@@ -193,6 +192,8 @@ public class OnePager extends AmpHeaderFooter {
             // -----> TODO-CONSTANTIN: comment lines below if you want to disable Permissions checking   <-----
             boolean canDo = am.getObject().canDo(GatePermConst.Actions.EDIT, PermissionUtil.getScope(session.getHttpSession()));
             if (!canDo) {
+                logger.warn("Activity " + activityId + " can't be edited by user " + currentUserId
+                        + ": refused by the permission manager");
                 throw new RedirectToUrlException(ActivityGatekeeper.buildPermissionRedirectLink(activityId));
             }
         }
@@ -220,7 +221,7 @@ public class OnePager extends AmpHeaderFooter {
             private static final long serialVersionUID = 1L;
 
             @Override
-            public boolean canCallListenerInterface(Component component, Method method) {
+            public boolean canCallListener(Component component) {
                 return true;
             }
 
@@ -345,7 +346,7 @@ public class OnePager extends AmpHeaderFooter {
     }
 
     public void initializeFormComponents(final IModel<AmpActivityVersion> am) throws Exception {
-        listModel = new AbstractReadOnlyModel<List<AmpComponentPanel>>() {
+        listModel = new IModel<List<AmpComponentPanel>>() {
             private static final long serialVersionUID = 1L;
             private List<AmpComponentPanel> list = null;
             private AmpComponentPanel initObject(OnepagerSection os, List<OnepagerSection> features, HashMap<String, AmpComponentPanel> temp){

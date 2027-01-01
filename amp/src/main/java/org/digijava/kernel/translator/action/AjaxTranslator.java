@@ -6,7 +6,7 @@ import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
 import org.apache.struts.action.ActionMapping;
-import org.apache.wicket.ajax.json.JSONObject;
+import com.github.openjson.JSONObject;
 import org.digijava.kernel.translator.TranslatorWorker;
 import org.digijava.kernel.translator.form.AjaxTranslatorForm;
 import org.digijava.kernel.util.I18NHelper;

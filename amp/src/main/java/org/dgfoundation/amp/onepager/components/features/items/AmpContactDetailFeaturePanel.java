@@ -14,7 +14,6 @@ import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.panel.Fragment;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -67,7 +66,7 @@ public class AmpContactDetailFeaturePanel extends AmpFeaturePanel<AmpContact> {
             setModel.setObject(new TreeSet<AmpContactProperty>());
         
         //final IModel<AmpContact> ampContact = new Model(model);
-        final IModel<List<AmpContactProperty>> listModel = new AbstractReadOnlyModel<List<AmpContactProperty>>() {
+        final IModel<List<AmpContactProperty>> listModel = new IModel<List<AmpContactProperty>>() {
             private static final long serialVersionUID = 1L;
 
             @Override
@@ -128,7 +127,7 @@ public class AmpContactDetailFeaturePanel extends AmpFeaturePanel<AmpContact> {
                         IModel<String> value = new PropertyModel<String>(item.getModel(), "value");
                         Fragment frg1 = new Fragment("detailPanel", "frag1",this);
                         final AmpTextFieldPanel<String> detailField=new AmpTextFieldPanel<String>("detail", value, fmName, true,true);
-                        detailField.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                        detailField.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                             @Override
                             protected void onUpdate(AjaxRequestTarget target) {
                                 send(getPage(), Broadcast.BREADTH,
@@ -159,7 +158,7 @@ public class AmpContactDetailFeaturePanel extends AmpFeaturePanel<AmpContact> {
                             IModel<AmpCategoryValue> typeModel = new PropertyModel<>(item.getModel(), "type");
                             Fragment frg2 = new Fragment("detailPanel", "frag2",this);
                             final AmpTextFieldPanel<String> phn = new AmpTextFieldPanel<String>("phone", valueModel, fmName, true,true);
-                            phn.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                            phn.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                                 @Override
                                 protected void onUpdate(AjaxRequestTarget target) {
                                     send(getPage(), Broadcast.BREADTH,
@@ -173,7 +172,7 @@ public class AmpContactDetailFeaturePanel extends AmpFeaturePanel<AmpContact> {
                             detailTextField.add(new PatternValidator(ActivityEPConstants.REGEX_PATTERN_PHONE));
                             detailTextField.add(new AttributeModifier("size", "20"));
                             final AmpTextFieldPanel<String> phnExt = new AmpTextFieldPanel<String>("phoneExt", extensionValueModel, fmName, true,true);
-                            phnExt.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                            phnExt.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                                 @Override
                                 protected void onUpdate(AjaxRequestTarget target) {
                                     send(getPage(), Broadcast.BREADTH,
@@ -189,7 +188,7 @@ public class AmpContactDetailFeaturePanel extends AmpFeaturePanel<AmpContact> {
                             final AmpCategorySelectFieldPanel typeField = new AmpCategorySelectFieldPanel("type",
                                     CategoryConstants.CONTACT_PHONE_TYPE_KEY, typeModel,
                                     CategoryConstants.CONTACT_PHONE_TYPE_NAME, true, true, true, null, true);
-                            typeField.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+                            typeField.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                                 @Override
                                 protected void onUpdate(AjaxRequestTarget target) {
                                     send(getPage(), Broadcast.BREADTH,

@@ -7,7 +7,6 @@ import org.apache.wicket.markup.html.IHeaderContributor;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.PageableListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -36,9 +35,9 @@ public class AmpPMViewFieldPermissionTableFeaturePanel extends AmpFormTableFeatu
     public AmpPMViewFieldPermissionTableFeaturePanel(String id, IModel<Set<AmpPMFieldPermissionViewer>> permsModel, String fmName) throws Exception {
         super(id, permsModel, fmName);
 
-        //AbstractReadOnlyModel<List<Permission>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(model);
+        //IModel<List<Permission>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(model);
         
-        AbstractReadOnlyModel<List<AmpPMFieldPermissionViewer>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(permsModel);
+        IModel<List<AmpPMFieldPermissionViewer>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(permsModel);
 
         list = new PageableListView<AmpPMFieldPermissionViewer>("permList", listModel, 10) {
             

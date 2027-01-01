@@ -7,7 +7,7 @@ import org.apache.wicket.behavior.AttributeAppender;
 import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxLink;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Panel;
-import org.apache.wicket.model.AbstractReadOnlyModel;
+import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.dgfoundation.amp.onepager.AmpAuthWebSession;
 import org.dgfoundation.amp.onepager.translation.LabelTranslatorBehaviour;
@@ -28,12 +28,12 @@ public class ExpandableListNavigator<T> extends Panel {
 
     protected static Logger logger = Logger.getLogger(ExpandableListNavigator.class);
 
-    private AbstractReadOnlyModel<String> loadInfoModel;
+    private IModel<String> loadInfoModel;
 
     public ExpandableListNavigator(String id, final ExpandableListEditor<T> ple) {
         super(id);
 
-        loadInfoModel = new AbstractReadOnlyModel<String>() {
+        loadInfoModel = new IModel<String>() {
             @Override
             public String getObject() {
                 int currentLoadSize = ple.getCurrentIndex() * DEFAULT_ITEMS_PER_PAGE;

@@ -3,7 +3,9 @@
  */
 package org.dgfoundation.amp.onepager.helper;
 
+import org.apache.commons.fileupload.FileItem;
 import org.apache.wicket.markup.html.form.upload.FileUpload;
+import org.dgfoundation.amp.onepager.components.upload.FileItemModel;
 import org.digijava.module.contentrepository.helper.ObjectReferringDocument;
 
 import java.io.Serializable;
@@ -18,7 +20,8 @@ public class TemporaryDocument implements Serializable {
     private static final long serialVersionUID = 1L;
     
     private String title;
-    private FileUpload file;
+    /** The document is part of the page, which must stay serializable. FileUpload and FileItem are not. */
+    private final FileItemModel file = new FileItemModel();
     private boolean existing;
     private double fileSize;
     private String contentType;
@@ -41,11 +44,11 @@ public class TemporaryDocument implements Serializable {
     }
 
     public FileUpload getFile() {
-        return file;
+        return file.getObject() == null ? null : new FileUpload(file.getObject());
     }
 
-    public void setFile(FileUpload file) {
-        this.file = file;
+    public void setFile(FileItem fileItem) {
+        file.setObject(fileItem);
     }
 
     public boolean isExisting() {

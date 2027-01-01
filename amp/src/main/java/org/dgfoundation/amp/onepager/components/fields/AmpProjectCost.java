@@ -1,12 +1,12 @@
 package org.dgfoundation.amp.onepager.components.fields;
 
+import org.dgfoundation.amp.onepager.converters.FormattedDoubleConverter;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.event.Broadcast;
 import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxLink;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.FormComponent;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -66,7 +66,7 @@ public class AmpProjectCost extends AmpComponentPanel<Void> implements AmpRequir
         final AmpTextFieldPanel<Double> amount = getAmountField();
         PropertyModel<AmpCurrency> currencyModel = new PropertyModel<>(projectCost, "currency");
 
-        AbstractReadOnlyModel<List<AmpCurrency>> currencyList = new AbstractReadOnlyModel<List<AmpCurrency>>() {
+        IModel<List<AmpCurrency>> currencyList = new IModel<List<AmpCurrency>>() {
             @Override
             public List<AmpCurrency> getObject() {
                 return CurrencyUtil.getActiveAmpCurrencyByCode();
@@ -124,9 +124,8 @@ public class AmpProjectCost extends AmpComponentPanel<Void> implements AmpRequir
         AmpTextFieldPanel<Double> amount = new AmpTextFieldPanel<Double>("amount", new PropertyModel<Double>(projectCost,
                 CategoryConstants.PROJECT_AMOUNT_KEY), CategoryConstants.PROJECT_AMOUNT_NAME, false,false,false) {
             public IConverter getInternalConverter(java.lang.Class<?> type) {
-                DoubleConverter converter = (DoubleConverter) DoubleConverter.INSTANCE;
                 NumberFormat formatter = FormatHelper.getDecimalFormat(true);
-                converter.setNumberFormat(getLocale(), formatter);
+                DoubleConverter converter = new FormattedDoubleConverter(formatter);
                 return converter;
             }
 

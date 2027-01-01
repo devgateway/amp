@@ -6,7 +6,6 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.behavior.AttributeAppender;
 import org.apache.wicket.markup.html.form.ChoiceRenderer;
-import org.apache.wicket.markup.html.form.IOnChangeListener;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.dgfoundation.amp.onepager.components.fields.AmpSelectFieldPanel;
@@ -24,7 +23,7 @@ import java.util.List;
 
 
 
-public class AmpSearchOrganizationComponent<T> extends AmpComponentPanel<T>  implements IOnChangeListener{
+public class AmpSearchOrganizationComponent<T> extends AmpComponentPanel<T>{
     private static final long serialVersionUID = 1L;
 
     private AmpSelectFieldPanel<AmpOrgGroup> orgGroupPanel;
@@ -52,10 +51,10 @@ public class AmpSearchOrganizationComponent<T> extends AmpComponentPanel<T>  imp
             }
         };
 
-        IModel<List<? extends AmpOrgGroup>> orgGroupsModel = Model.ofList(availableChoices == null ? DbUtil.getAllVisibleOrgGroups() : availableChoices);
+        IModel<List<? extends AmpOrgGroup>> orgGroupsModel = (IModel) Model.ofList(availableChoices == null ? DbUtil.getAllVisibleOrgGroups() : availableChoices);
         orgGroupPanel = new AmpSelectFieldPanel<AmpOrgGroup>("selectOrgType", new Model<AmpOrgGroup>(),  orgGroupsModel, "Select Organization Type", true, true, cr, true);
         orgGroupPanel.getChoiceContainer().setChoices(orgGroupsModel);
-        orgGroupPanel.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+        orgGroupPanel.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
             private static final long serialVersionUID = 1L;
 
             @Override
@@ -69,7 +68,7 @@ public class AmpSearchOrganizationComponent<T> extends AmpComponentPanel<T>  imp
             }
 
         });
-        orgGroupPanel.getChoiceContainer().add(new AttributeAppender("style", true, new Model<String>("width: 100px; height: 22px; margin-top: 1px;"), ";"));
+        orgGroupPanel.getChoiceContainer().add(new AttributeAppender("style", new Model<String>("width: 100px; height: 22px; margin-top: 1px;"), ";"));
         orgGroupPanel.getChoiceContainer().add(new AttributeModifier("title", new Model<String>(TranslatorUtil.getTranslatedText("Choose an organisation group to filter by"))));
         add(orgGroupPanel);
         
@@ -80,7 +79,6 @@ public class AmpSearchOrganizationComponent<T> extends AmpComponentPanel<T>  imp
         add(autocompletePanel);
     }
     
-    @Override
     public void onSelectionChanged() {
         Long id =  ((AmpOrgGroup)orgGroupPanel.getChoiceContainer().getModelObject()).getAmpOrgGrpId();
         autocompletePanel.getModelParams().put(AmpOrganisationSearchModel.PARAM.GROUP_FILTER,id);

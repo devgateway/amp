@@ -1,5 +1,6 @@
 package org.dgfoundation.amp.onepager.components.fields;
 
+import org.dgfoundation.amp.onepager.components.upload.FileItemModel;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Session;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -8,11 +9,10 @@ import org.apache.wicket.behavior.AttributeAppender;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.Form;
-import org.apache.wicket.markup.html.form.upload.FileUpload;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
-import org.apache.wicket.util.upload.FileItem;
+import org.apache.commons.fileupload.FileItem;
 import org.dgfoundation.amp.onepager.AmpAuthWebSession;
 import org.dgfoundation.amp.onepager.OnePagerConst;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -94,7 +94,7 @@ public class AmpNewGPINiResourceFieldPanel extends AmpFeaturePanel {
         String responseId = "new";
         if (model.getObject().getAmpGPINiSurveyResponseId() != null)
             responseId = Long.toString(model.getObject().getAmpGPINiSurveyResponseId());
-        final Model<FileItem> fileItemModel = new Model<FileItem>();
+        final IModel<FileItem> fileItemModel = new FileItemModel();
         FileUploadPanel fileUpload = new FileUploadPanel("file", responseId, fileItemModel);
 
         final AmpTextFieldPanel<String> webLink = new AmpTextFieldPanel<String>("webLink", new PropertyModel<String>(td, "webLink"), "Web Link", true, false);
@@ -117,7 +117,7 @@ public class AmpNewGPINiResourceFieldPanel extends AmpFeaturePanel {
             protected void onSubmit() {
                 TemporaryGPINiDocument tmp = td.getObject();
                 if (fileItemModel.getObject() != null)
-                    tmp.setFile(new FileUpload(fileItemModel.getObject()));
+                    tmp.setFile(fileItemModel.getObject());
                 
                 if (updateVisibility(td.getObject(), resourceIsURL)) {
                     if (tmp.getFile() != null){
@@ -149,7 +149,7 @@ public class AmpNewGPINiResourceFieldPanel extends AmpFeaturePanel {
                     td.setObject(tmpDoc);
                     fileItemModel.setObject(null);
                     
-                    final AjaxRequestTarget target = getRequestCycle().find(AjaxRequestTarget.class);
+                    final AjaxRequestTarget target = getRequestCycle().find(AjaxRequestTarget.class).orElse(null);
                     if (target != null) {
                         responseValidationFields.stream().forEach(r -> r.reloadValidationField(target, false));
                     }
@@ -183,7 +183,7 @@ public class AmpNewGPINiResourceFieldPanel extends AmpFeaturePanel {
             protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
                 TemporaryGPINiDocument tmp = td.getObject();
                 if (fileItemModel.getObject() != null) {
-                    tmp.setFile(new FileUpload(fileItemModel.getObject()));
+                    tmp.setFile(fileItemModel.getObject());
                 }
                 target.add(name);
                 target.add(webLink);

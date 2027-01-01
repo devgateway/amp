@@ -12,7 +12,7 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
 import org.apache.wicket.markup.html.panel.Panel;
-import org.apache.wicket.model.AbstractReadOnlyModel;
+import org.apache.wicket.model.IModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +26,7 @@ import java.util.List;
 public class PagingListNavigator<T> extends Panel {
     //number of pages to show before the current page and after it
     private static final int VIEW_SIZE = 5;
-    private AbstractReadOnlyModel<List<Integer>> model;
+    private IModel<List<Integer>> model;
 
     public PagingListNavigator(String id, final PagingListEditor<T> ple) {
         super(id);
@@ -34,7 +34,7 @@ public class PagingListNavigator<T> extends Panel {
 
 
 
-        model = new AbstractReadOnlyModel<List<Integer>>() {
+        model = new IModel<List<Integer>>() {
             @Override
             public List<Integer> getObject() {
                 int currentPage = ple.getCurrentPage();

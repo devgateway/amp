@@ -8,7 +8,6 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.PageableListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -34,7 +33,7 @@ public class AmpPMOrganizationsUsersTableFeaturePanel extends AmpFormTableFeatur
         super(id, userModel, fmName, hideLeadingNewLine);
         final PropertyModel<Set<AmpOrganisation>> setModel=new PropertyModel<Set<AmpOrganisation>>(userModel,"assignedOrgs");
         
-        final AbstractReadOnlyModel<List<AmpOrganisation>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(setModel);
+        final IModel<List<AmpOrganisation>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(setModel);
         
         list = new PageableListView<AmpOrganisation>("orgsList", listModel, 5) {
             private static final long serialVersionUID = 7218457979728871528L;

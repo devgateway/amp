@@ -10,7 +10,6 @@ import org.apache.wicket.markup.html.form.RadioChoice;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -51,7 +50,7 @@ public class AmpPIQuestionItemFeaturePanel extends AmpFeaturePanel<AmpAhsurveyIn
         }
         
         
-        final AbstractReadOnlyModel<List<AmpAhsurveyQuestion>> listModel = new AbstractReadOnlyModel<List<AmpAhsurveyQuestion>>() {
+        final IModel<List<AmpAhsurveyQuestion>> listModel = new IModel<List<AmpAhsurveyQuestion>>() {
             private static final long serialVersionUID = 3706184421459839210L;
             @Override
             public List<AmpAhsurveyQuestion> getObject() {

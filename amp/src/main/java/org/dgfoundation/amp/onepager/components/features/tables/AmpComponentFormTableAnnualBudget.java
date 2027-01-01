@@ -1,10 +1,10 @@
 package org.dgfoundation.amp.onepager.components.features.tables;
 
+import org.dgfoundation.amp.onepager.OnePagerUtil;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.list.ListItem;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.components.AmpFundingAmountComponent;
@@ -41,7 +41,7 @@ public class AmpComponentFormTableAnnualBudget
 
         getTableId().add(new AttributeModifier("width", "620"));
         
-        final AbstractReadOnlyModel<List<AmpCurrency>> currencyList = new AbstractReadOnlyModel<List<AmpCurrency>>() {
+        final IModel<List<AmpCurrency>> currencyList = new IModel<List<AmpCurrency>>() {
             @Override
             public List<AmpCurrency> getObject() {
                 return (List<AmpCurrency>) CurrencyUtil.getActiveAmpCurrencyByCode();
@@ -81,7 +81,7 @@ public class AmpComponentFormTableAnnualBudget
                         int idx = item.getIndex();
 
                         for (int i = idx + 1; i < item.getParent().size(); i++) {
-                            ListItem<?> listItem = (ListItem<?>) item.getParent().get(i);
+                            ListItem<?> listItem = (ListItem<?>) OnePagerUtil.childAt(item.getParent(), i);
                             listItem.setIndex(listItem.getIndex() - 1);
                         }
                          

@@ -3,7 +3,6 @@ package org.dgfoundation.amp.onepager.components.features.items;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -44,7 +43,7 @@ public class AmpGPINiIndicatorItemFeaturePanel extends AmpFeaturePanel<AmpGPINiI
         Label indicatorNameLabel = new TrnLabel("indicatorName", new PropertyModel<String>(indicator, "name"));
         add(indicatorNameLabel);
 
-        AbstractReadOnlyModel<List<AmpGPINiQuestion>> questionListModel = getQuestionListModel(indicator, survey);
+        IModel<List<AmpGPINiQuestion>> questionListModel = getQuestionListModel(indicator, survey);
         ListView<AmpGPINiQuestion> list = getGPINiQuestionPanelList(survey, questionListModel);
         add(list);
         
@@ -59,12 +58,12 @@ public class AmpGPINiIndicatorItemFeaturePanel extends AmpFeaturePanel<AmpGPINiI
      * @param survey
      * @return
      */
-    private AbstractReadOnlyModel<List<AmpGPINiQuestion>> getQuestionListModel(
+    private IModel<List<AmpGPINiQuestion>> getQuestionListModel(
             final IModel<AmpGPINiIndicator> indicator, final IModel<AmpGPINiSurvey> survey) {
         PropertyModel<Set<AmpGPINiQuestion>> indicatorQuestions = 
                 new PropertyModel<Set<AmpGPINiQuestion>>(indicator, "questions");
         
-        AbstractReadOnlyModel<List<AmpGPINiQuestion>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(
+        IModel<List<AmpGPINiQuestion>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(
                 indicatorQuestions, 
                 new AmpGPINiQuestion.GPINiQuestionComparator(), 
                 isVisible(survey.getObject().getResponses()));
@@ -77,7 +76,7 @@ public class AmpGPINiIndicatorItemFeaturePanel extends AmpFeaturePanel<AmpGPINiI
      * @return
      */
     private ListView<AmpGPINiQuestion> getGPINiQuestionPanelList(final IModel<AmpGPINiSurvey> survey,
-            AbstractReadOnlyModel<List<AmpGPINiQuestion>> listModel) {
+            IModel<List<AmpGPINiQuestion>> listModel) {
         final ListView<AmpGPINiQuestion> list = new ListView<AmpGPINiQuestion>("listQuestions", listModel) {
             
             private static final long serialVersionUID = 1L;
@@ -103,7 +102,7 @@ public class AmpGPINiIndicatorItemFeaturePanel extends AmpFeaturePanel<AmpGPINiI
      */
     private IModel<List<AmpGPINiSurveyResponse>> getSurveyResponseListModel(final IModel<AmpGPINiSurvey> survey) {
         IModel<List<AmpGPINiSurveyResponse>> listResponseComponentModel = 
-                new AbstractReadOnlyModel<List<AmpGPINiSurveyResponse>>() {
+                new IModel<List<AmpGPINiSurveyResponse>>() {
             
             private static final long serialVersionUID = 1L;
 

@@ -124,7 +124,7 @@ public class AmpOverviewSection extends AmpComponentPanel<Void> implements AmpRe
         wmc.add(modalities);
         wmc.add(modalitiesOtherInfo);
 
-        modalities.getChoiceContainer().add(new OtherInfoBehavior("onchange", modalitiesOtherInfo));
+        modalities.getChoiceContainer().add(new OtherInfoBehavior("change", modalitiesOtherInfo));
 
         AmpOverallFundingTotalsTable overallFunding = new AmpOverallFundingTotalsTable(
                 "overallFunding", "Overall Funding Totals", new PropertyModel<Set<AmpFunding>>(am, "funding"));

@@ -2,9 +2,9 @@ package org.dgfoundation.amp.onepager.components.fields;
 
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.ValidationError;
-import org.apache.wicket.validation.validator.AbstractValidator;
+import org.apache.wicket.validation.IValidator;
 
-public class LatAndLongValidator extends AbstractValidator<String> {
+public class LatAndLongValidator implements IValidator<String> {
     public LatAndLongValidator() {
         super();
     }
@@ -14,7 +14,7 @@ public class LatAndLongValidator extends AbstractValidator<String> {
     }
 
     @Override
-    protected void onValidate(IValidatable<String> validatable) {
+    public void validate(IValidatable<String> validatable) {
         String value = validatable.getValue();
         try {
             Double.parseDouble(value);

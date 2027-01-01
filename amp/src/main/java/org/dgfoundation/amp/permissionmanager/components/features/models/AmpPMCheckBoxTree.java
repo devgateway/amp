@@ -1,293 +1,70 @@
 /**
- * 
- */
+ * Copyright (c) 2010 Development Gateway (www.developmentgateway.org)
+ *
+*/
 package org.dgfoundation.amp.permissionmanager.components.features.models;
 
 import org.apache.wicket.Component;
-import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
-import org.apache.wicket.ajax.markup.html.form.AjaxCheckBox;
-import org.apache.wicket.extensions.markup.html.tree.BaseTree;
-import org.apache.wicket.markup.html.form.CheckBox;
+import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
+import org.apache.wicket.extensions.markup.html.repeater.tree.theme.WindowsTheme;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
-import org.apache.wicket.util.io.IClusterable;
-import org.apache.wicket.util.lang.EnumeratedType;
 import org.dgfoundation.amp.permissionmanager.components.features.sections.AmpPMCheckBoxIconPanel;
 
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.TreeModel;
-import javax.swing.tree.TreeNode;
-import java.io.Serializable;
+import java.util.Collections;
 import java.util.Enumeration;
+import java.util.HashSet;
 
 /**
- * @author dan
+ * A tree with a checkbox per node. Ticking or unticking a node does the same to everything below it.
  *
+ * @author dan
  */
-public class AmpPMCheckBoxTree extends BaseTree {
+public class AmpPMCheckBoxTree extends NestedTree<DefaultMutableTreeNode> {
 
-    /**
-     * @param id
-     */
-    public AmpPMCheckBoxTree(String id) {
-        super(id);
-        // TODO Auto-generated constructor stub
+    private static final long serialVersionUID = 1L;
+
+    public AmpPMCheckBoxTree(String id, IModel<TreeModel> treeModel) {
+        super(id, new AmpPMTreeProvider(treeModel), new Model<>(new HashSet<DefaultMutableTreeNode>()));
+        setOutputMarkupId(true);
+        add(new WindowsTheme());
     }
 
-    /**
-     * @param id
-     * @param model
-     */
-    public AmpPMCheckBoxTree(String id, IModel<TreeModel> model) {
-        super(id, model);
-        // TODO Auto-generated constructor stub
+    @Override
+    protected Component newContentComponent(String id, IModel<DefaultMutableTreeNode> model) {
+        return new AmpPMCheckBoxIconPanel(id, model, this);
     }
 
-    public AmpPMCheckBoxTree(String id, TreeModel model)
-    {
-        super(id, new Model((Serializable)model));
+    /** Called after the checkbox of the given node was updated by the user. */
+    public void onNodeCheckUpdated(DefaultMutableTreeNode node, AjaxRequestTarget target) {
+        setCheckedBelow(node, ((AmpTreeVisibilityModelBean) node.getUserObject()).getChecked());
+        updateBranch(node, target);
     }
 
-    
-    /**
-     * @see org.apache.wicket.extensions.markup.html.tree.BaseTree#newNodeComponent(java.lang.String,
-     *      org.apache.wicket.model.IModel)
-     */
-    protected Component newNodeComponent(String id, IModel model)
-    {
-        //Object object = model.getObject();
-        return new AmpPMCheckBoxIconPanel(id, model, AmpPMCheckBoxTree.this)
-        {
-            private static final long serialVersionUID = 1L;
+    static void setCheckedBelow(DefaultMutableTreeNode node, Boolean checked) {
+        for (Object child : Collections.list(node.children())) {
+            DefaultMutableTreeNode childNode = (DefaultMutableTreeNode) child;
+            ((AmpTreeVisibilityModelBean) childNode.getUserObject()).setChecked(checked);
+            setCheckedBelow(childNode, checked);
+        }
+    }
 
-            protected void onNodeCheckUpdated(TreeNode node, AmpPMCheckBoxTree tree, AjaxRequestTarget target)
-            {
-                super.onNodeCheckUpdated(node, tree, target);
-                AmpPMCheckBoxTree.this.onNodeCheckUpdated(node, tree, target);
+    public void expandAll() {
+        HashSet<DefaultMutableTreeNode> expanded = new HashSet<>();
+        Enumeration<?> nodes = ((AmpPMTreeProvider) getProvider()).getRoot().depthFirstEnumeration();
+        while (nodes.hasMoreElements()) {
+            DefaultMutableTreeNode node = (DefaultMutableTreeNode) nodes.nextElement();
+            if (!node.isLeaf()) {
+                expanded.add(node);
             }
-        };
-    }
-
-
-    /**
-     * Method invoked after the node has been selected / unselected.
-     * 
-     * @param node
-     * @param tree
-     * @param target
-     */
-    protected void onNodeCheckUpdated(TreeNode node, BaseTree tree, AjaxRequestTarget target) {
-        if (!tree.getTreeState().isNodeSelected(node)) {
-            deselectTree( tree, node );
         }
-        else{
-            selectTree( tree, node );
-        }
-    }
-    
-    public void refreshTree(){
-        invalidateAll();
-    }
-    
-    protected void selectTree(BaseTree tree, TreeNode node) {
-        Enumeration nodeEnum = node.children();
-        while ( nodeEnum.hasMoreElements() ) {
-            TreeNode child = (TreeNode)nodeEnum.nextElement();
-            tree.getTreeState().selectNode( child, true );
-            DefaultMutableTreeNode dmtn=(DefaultMutableTreeNode) child;
-            AmpTreeVisibilityModelBean userObject = (AmpTreeVisibilityModelBean) dmtn.getUserObject();
-            userObject.setChecked(true);
-            selectTree( tree, child );
-        }
-        
-    }
-    
-    private void deselectTree( BaseTree tree, TreeNode node ) {
-        Enumeration nodeEnum = node.children();
-        while ( nodeEnum.hasMoreElements() ) {
-            TreeNode child = (TreeNode)nodeEnum.nextElement();
-            tree.getTreeState().selectNode( child, false );
-            DefaultMutableTreeNode dmtn=(DefaultMutableTreeNode) child;
-            AmpTreeVisibilityModelBean userObject = (AmpTreeVisibilityModelBean) dmtn.getUserObject();
-            userObject.setChecked(false);
-            deselectTree( tree, child );
-        }
-    }
-    
-    /**
-     * The type of junction checkboxs and node selection checkboxs.
-     * <dl>
-     * <dt>Regular checkbox</dt>
-     * <dd>Non-ajax checkbox, always refreshes the whole page. Works with javascript disabled.</dd>
-     * <dt>Ajax checkbox</dt>
-     * <dd>Links that supports partial updates. Doesn't work with javascript disabled</dd>
-     * <dt>Ajax fallback checkbox</dt>
-     * <dd>Link that supports partial updates. With javascript disabled acts like regular checkbox. The
-     * drawback is that generated url (thus the entire html) is larger then using the other two</dd>
-     * </dl>
-     */
-    public static final class CheckType extends EnumeratedType
-    {
-
-        /** partial updates with no fallback. */
-        public static final CheckType AJAX = new CheckType("AJAX");
-
-        /**
-         * partial updates that falls back to a regular checkbox in case the client does not support
-         * javascript.
-         */
-        public static final CheckType AJAX_FALLBACK = new CheckType("AJAX_FALLBACK");
-
-        /**
-         * non-ajax version that always re-renders the whole page.
-         */
-        public static final CheckType REGULAR = new CheckType("REGULAR");
-
-        private static final long serialVersionUID = 1L;
-
-        /**
-         * Construct.
-         * 
-         * @param name
-         *            the name of the type of the checkbox
-         */
-        public CheckType(String name)
-        {
-            super(name);
-        }
+        setModelObject(expanded);
     }
 
-    /**
-     * Helper class for calling an action from a checkbox.
-     * 
-     */
-    public interface ICheckCallback extends IClusterable
-    {
-        /**
-         * Called when the click is executed.
-         * 
-         * @param target
-         *            The ajax request target
-         */
-        void onUpdate(AjaxRequestTarget target);
+    public void collapseAll() {
+        setModelObject(new HashSet<>());
     }
-
-    /**
-     * Creates a checkbox of type specified by current checkType. When the checkbox is clicked it calls the
-     * specified callback.
-     * 
-     * @param id
-     *            The component id
-     * @param callback
-     *            The checkbox call back
-     * @return The checkbox component
-     */
-    public MarkupContainer newCheckBox(String id, IModel model, final ICheckCallback callback)
-    {
-        //Object o = model.getObject();
-        if (getCheckType() == CheckType.REGULAR)
-        {
-            return new CheckBox(id, model)
-            {
-                private static final long serialVersionUID = 1L;
-
-                /**
-                 * @see org.apache.wicket.markup.html.form.CheckBox#onSelectionChanged()
-                 */
-                public void onSelectionChanged(Object newValue)
-                {
-                    callback.onUpdate(null);
-                }
-                
-                public boolean wantOnSelectionChangedNotifications() {
-                    return true;
-                }
-            };
-        }
-        else if (getCheckType() == CheckType.AJAX)
-        {
-            return new AjaxCheckBox(id, model)
-            {
-                private static final long serialVersionUID = 1L;
-
-                /**
-                 * @see org.apache.wicket.ajax.markup.html.AjaxLink#onClick(org.apache.wicket.ajax.AjaxRequestTarget)
-                 */
-                public void onUpdate(AjaxRequestTarget target)
-                {
-                    callback.onUpdate(target);
-                }
-                
-                public boolean wantOnSelectionChangedNotifications() {
-                    return false;
-                }
-            };
-        }
-        else
-        {
-            return new AjaxCheckBox(id, model)
-            {
-                private static final long serialVersionUID = 1L;
-                
-
-                /**
-                 * @see org.apache.wicket.ajax.markup.html.AjaxFallbackLink#onClick(org.apache.wicket.ajax.AjaxRequestTarget)
-                 */
-                public void onUpdate(AjaxRequestTarget target)
-                {
-                    callback.onUpdate(target);
-                }
-                
-                public boolean wantOnSelectionChangedNotifications() {
-                    return false;
-                }
-            };
-        }
-    }
-    
-    public IModel newCheckBoxModel( final TreeNode tnode ) {
-        return new IModel() {
-
-            public Object getObject() {
-                return getTreeState().isNodeSelected(tnode);
-            }
-
-            public void setObject(Object object) {          
-            }
-
-            public void detach() {
-            }
-            
-        };
-    }
-
-    /**
-     * Returns the current type of checkboxs on tree items.
-     * 
-     * @return The checkbox type
-     */
-    public CheckType getCheckType()
-    {
-        return checkType;
-    }
-
-    /**
-     * Sets the type of checkboxs on tree items. After the checkbox type is changed, the whole tree is
-     * rebuild and re-rendered.
-     * 
-     * @param checkType
-     *            type of checkboxs
-     */
-    public void setCheckType(CheckType checkType)
-    {
-        if (this.checkType != checkType)
-        {
-            this.checkType = checkType;
-            invalidateAll();
-        }
-    }
-    
-    private CheckType checkType = CheckType.AJAX;
 }
-

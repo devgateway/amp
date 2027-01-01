@@ -7,7 +7,6 @@ package org.dgfoundation.amp.onepager.components.features.sections;
 import org.apache.commons.collections.ComparatorUtils;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 import org.dgfoundation.amp.onepager.OnePagerUtil;
@@ -35,7 +34,7 @@ public class AmpGPINiFormSectionFeature extends AmpFormSectionFeaturePanel {
         super(id, fmName, am);
 
         PropertyModel<Set<AmpOrgRole>> orgRoles = new PropertyModel<Set<AmpOrgRole>>(am, "orgrole");
-        AbstractReadOnlyModel<List<AmpOrgRole>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(
+        IModel<List<AmpOrgRole>> listModel = OnePagerUtil.getReadOnlyListModelFromSetModel(
                 orgRoles, 
                 AmpOrgRole.BY_ACRONYM_AND_NAME_COMPARATOR, 
                 AmpGPINiFormSectionFeature::hasDonorFundings);

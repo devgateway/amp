@@ -131,7 +131,7 @@ public class AmpDatePickerFieldPanel extends AmpFieldPanel<Date> {
     
     
     public void setDuplicateFieldOnChange(final AmpDatePickerFieldPanel peerPickerField){
-        AjaxEventBehavior onChange =new AjaxEventBehavior("onchange") {
+        AjaxEventBehavior onChange =new AjaxEventBehavior("change") {
             private static final long serialVersionUID = 1L;
 
             protected void onEvent(final AjaxRequestTarget target) {

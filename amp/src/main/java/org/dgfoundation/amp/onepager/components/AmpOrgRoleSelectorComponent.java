@@ -7,7 +7,6 @@ import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.markup.html.panel.Panel;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.dgfoundation.amp.onepager.components.fields.AmpSelectFieldPanel;
@@ -45,7 +44,7 @@ public class AmpOrgRoleSelectorComponent extends Panel {
     private AmpSelectFieldPanel<AmpOrganisation> orgSelect;
     private boolean recipientMode = true;
 
-    AbstractReadOnlyModel<List<AmpRole>> rolesList;
+    IModel<List<AmpRole>> rolesList;
     
     public AmpOrgRoleSelectorComponent(String id, IModel<AmpActivityVersion> am,String [] roleFilter) {
         this(id, am, new Model<AmpRole>(), new Model<AmpOrganisation>(), false,roleFilter, true);
@@ -96,7 +95,7 @@ public class AmpOrgRoleSelectorComponent extends Panel {
         
         // read the list of organizations from related organizations page, and
         // create a unique set with the orgs chosen
-        AbstractReadOnlyModel<List<AmpOrganisation>> orgsList = new AmpRelatedOrgsModel(
+        IModel<List<AmpOrganisation>> orgsList = new AmpRelatedOrgsModel(
                 am, roleSelect.getChoiceContainer());
 
 
@@ -107,7 +106,7 @@ public class AmpOrgRoleSelectorComponent extends Panel {
 
         // when the role select changes, refresh the org selector
         roleSelect.getChoiceContainer().add(
-                new AjaxFormComponentUpdatingBehavior("onchange") {
+                new AjaxFormComponentUpdatingBehavior("change") {
                     private static final long serialVersionUID = 7592988148376828926L;
 
                     @Override
@@ -124,7 +123,7 @@ public class AmpOrgRoleSelectorComponent extends Panel {
     @Override
     protected void onConfigure() {
         // TODO Auto-generated method stub
-        super.onAfterRender();
+        super.onConfigure();
         List<String>orgRole=new ArrayList<String>();
 
         //here we are going to configure the list of available orgroles

@@ -8,7 +8,6 @@ import org.apache.wicket.markup.html.link.ExternalLink;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -53,7 +52,7 @@ public class AmpGPINiSurveyResourcesFormTableFeature
         if (responseModel.getObject().getSupportingDocuments() == null)
             responseModel.getObject().setSupportingDocuments(new HashSet<AmpGPINiSurveyResponseDocument>());
 
-        IModel<List<TemporaryGPINiDocument>> listModel = new AbstractReadOnlyModel<List<TemporaryGPINiDocument>>() {
+        IModel<List<TemporaryGPINiDocument>> listModel = new IModel<List<TemporaryGPINiDocument>>() {
             private static final long serialVersionUID = 1L;
 
             private transient List<TemporaryGPINiDocument> existingTmpDocs = getExistingObject();
@@ -152,7 +151,7 @@ public class AmpGPINiSurveyResourcesFormTableFeature
                             new PersistentObjectModel<ObjectReferringDocument>(
                                     item.getModelObject().getExistingDocument()));
                 } else {
-                    drs = new DownloadResourceStream<ObjectReferringDocument>(item.getModelObject().getFile());
+                    drs = new DownloadResourceStream<ObjectReferringDocument>(item.getModelObject());
                 }
 
                 String webLink = item.getModelObject().getWebLink();

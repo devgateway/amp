@@ -92,7 +92,7 @@ public class AmpLocationFormSectionFeature extends AmpFormSectionFeaturePanel {
                 implementationLocation, implementationLevel, disablePercentagesForInternational);
 
         implementationLocation.getChoiceContainer().add(
-                new AjaxFormComponentUpdatingBehavior("onchange") {
+                new AjaxFormComponentUpdatingBehavior("change") {
                     @Override
                     protected void onUpdate(AjaxRequestTarget target) {
                         //if implementation level is not empty the implementation  location should be mandatory
@@ -115,7 +115,7 @@ public class AmpLocationFormSectionFeature extends AmpFormSectionFeaturePanel {
         // level choice changes
         // when chaging implementation level, remove all locations
         implementationLevel.getChoiceContainer().add(
-                new AjaxFormComponentUpdatingBehavior("onchange") {
+                new AjaxFormComponentUpdatingBehavior("change") {
                     private static final long serialVersionUID = -8419230552388122030L;
 
                     @Override

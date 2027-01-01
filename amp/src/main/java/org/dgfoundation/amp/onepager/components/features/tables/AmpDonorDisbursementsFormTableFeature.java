@@ -48,7 +48,7 @@ public class AmpDonorDisbursementsFormTableFeature extends
             final IModel<AmpFunding> model, String fmName, final int transactionType) throws Exception {
         super(id, model, fmName, Constants.DISBURSEMENT, 8);
     
-        final AbstractReadOnlyModel<List<String>> disbOrderIdModel = new AbstractReadOnlyModel<List<String>>() {
+        final IModel<List<String>> disbOrderIdModel = new IModel<List<String>>() {
             @Override
             public List<String> getObject() {
                 List<String> ret=new ArrayList<String>(); 

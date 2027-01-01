@@ -1,5 +1,6 @@
 package org.dgfoundation.amp.onepager.components.features.sections;
 
+import org.apache.wicket.markup.html.form.ChoiceRenderer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.AbstractSingleSelectChoice;
 import org.apache.wicket.markup.html.form.IChoiceRenderer;
@@ -39,7 +40,7 @@ public class AmpAidEffectivenessFormSectionFeature extends
 
         allOptions = AidEffectivenessIndicatorUtil.getAllOptions();
 
-        final IChoiceRenderer<Long> renderer = new IChoiceRenderer<Long>() {
+        final IChoiceRenderer<Long> renderer = new ChoiceRenderer<Long>() {
             @Override
             public Object getDisplayValue(Long object) {
                 return allOptions.get(object).getAmpIndicatorOptionName();

@@ -15,7 +15,6 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.FormComponent;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.form.upload.FileUpload;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
@@ -81,7 +80,7 @@ implements AmpRequiredComponentContainer{
             title.getTextAreaContainer().add(new AttributeModifier("style", "width: 710px; margin: 0px;"));
             title.getTextAreaContainer().setRequired(true);
 
-            title.getTextAreaContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+            title.getTextAreaContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
 
 
                 @Override
@@ -96,7 +95,7 @@ implements AmpRequiredComponentContainer{
 
             add(title);
 
-        final AbstractReadOnlyModel<String> warningModel = new AbstractReadOnlyModel<String>() {
+        final IModel<String> warningModel = new IModel<String>() {
             private static final long serialVersionUID = 3706184421459839210L;
 
             @Override
@@ -189,7 +188,7 @@ implements AmpRequiredComponentContainer{
             statusOtherInfo.getTextAreaContainer().add(new AttributeModifier("style",
                     "width: 328px; margin: 0px;"));
 
-            status.getChoiceContainer().add(new OtherInfoBehavior("onchange", statusOtherInfo));
+            status.getChoiceContainer().add(new OtherInfoBehavior("change", statusOtherInfo));
 
             add(status);
             add(statusOtherInfo);
@@ -266,7 +265,7 @@ implements AmpRequiredComponentContainer{
                             new PropertyModel<Set<AmpCategoryValue>>(am,"categories"),
                             CategoryConstants.ACTIVITY_BUDGET_KEY),
                             CategoryConstants.ACTIVITY_BUDGET_NAME, true, true, null, AmpFMTypes.MODULE);
-            activityBudget.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("onchange") {
+            activityBudget.getChoiceContainer().add(new AjaxFormComponentUpdatingBehavior("change") {
                 private static final long serialVersionUID = 1L;
 
                 {
@@ -386,7 +385,7 @@ implements AmpRequiredComponentContainer{
             projectCategoryOtherInfo.getTextAreaContainer().add(new AttributeModifier("style",
                     "width: 328px; margin: 0px;"));
 
-            projectCategory.getChoiceContainer().add(new OtherInfoBehavior("onchange", projectCategoryOtherInfo));
+            projectCategory.getChoiceContainer().add(new OtherInfoBehavior("change", projectCategoryOtherInfo));
 
             add(projectCategory);
             add(projectCategoryOtherInfo);

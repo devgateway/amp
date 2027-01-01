@@ -6,7 +6,6 @@ package org.dgfoundation.amp.onepager.components.fields;
 
 import org.apache.wicket.Session;
 import org.apache.wicket.markup.html.form.AbstractChoice;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.dgfoundation.amp.onepager.AmpAuthWebSession;
 import org.digijava.module.categorymanager.dbentity.AmpCategoryClass;
@@ -93,7 +92,7 @@ public abstract class AmpCategoryFieldPanel extends
             selectedMultiselect = categoryClass.isMultiselect();
         }
         
-        choices = new AbstractReadOnlyModel<List<? extends AmpCategoryValue>>() {
+        choices = new IModel<List<? extends AmpCategoryValue>>() {
             @Override
             public List<AmpCategoryValue> getObject() {
                 try

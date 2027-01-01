@@ -37,7 +37,7 @@ public class AmpContractBasicSubsectionFeature extends
         
         
         AmpTextFieldPanel<String> name = new AmpTextFieldPanel<String>("name", new PropertyModel<String>(model, "contractName"), "Contract Name");
-        name.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("onblur"){
+        name.getTextContainer().add(new AjaxFormComponentUpdatingBehavior("blur"){
             @Override
             protected void onUpdate(AjaxRequestTarget target) {
                 target.add(contractNameLabel);

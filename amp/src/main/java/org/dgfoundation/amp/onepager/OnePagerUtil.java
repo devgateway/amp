@@ -12,7 +12,6 @@ import org.apache.wicket.Component;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.html.list.ListView;
-import org.apache.wicket.model.AbstractReadOnlyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.util.SetModel;
 import org.dgfoundation.amp.onepager.components.AmpComponentPanel;
@@ -58,14 +57,14 @@ public final class OnePagerUtil {
     protected static Logger logger = Logger.getLogger(OnePagerUtil.class);
     
     /**
-     * Returns an {@link AbstractReadOnlyModel} wrapping a list from a source {@link SetModel}.
+     * Returns an {@link IModel} wrapping a list from a source {@link SetModel}.
      * Useful to return a {@link ListView} compliant model out of a Hibernate {@link Set} 
      * @param <T> The type of object in the set
      * @param setModel the given set model
      * @return the returned model
      */
-    public final static <T> AbstractReadOnlyModel<List<T>> getReadOnlyListModelFromSetModel(final IModel<Set<T>> setModel) {
-        return new AbstractReadOnlyModel<List<T>>() {
+    public final static <T> IModel<List<T>> getReadOnlyListModelFromSetModel(final IModel<Set<T>> setModel) {
+        return new IModel<List<T>>() {
             private static final long serialVersionUID = 3706184421459839210L;
 
             @Override
@@ -78,19 +77,19 @@ public final class OnePagerUtil {
     }
 
     /**
-     * Returns an {@link AbstractReadOnlyModel} wrapping a list from a source {@link SetModel}.
+     * Returns an {@link IModel} wrapping a list from a source {@link SetModel}.
      * Useful to return a {@link ListView} compliant model out of a Hibernate {@link Set} 
      * @param <T> The type of object in the set
      * @param setModel the given set model
      * @param c the comparator used to provide total ordering of elements using an internal {@link TreeSet}
      * @return the returned model
      */
-    public final static <T> AbstractReadOnlyModel<List<T>> getReadOnlyListModelFromSetModel(final IModel<Set<T>> setModel, final Comparator<T> c) {
+    public final static <T> IModel<List<T>> getReadOnlyListModelFromSetModel(final IModel<Set<T>> setModel, final Comparator<T> c) {
         return getReadOnlyListModelFromSetModel(setModel, c, o -> true);
     }
     
-    public final static <T> AbstractReadOnlyModel<List<T>> getReadOnlyListModelFromSetModel(final IModel<Set<T>> setModel, final Comparator<T> c, SerializablePredicate<T> filterPredicate) {
-        return new AbstractReadOnlyModel<List<T>>() {
+    public final static <T> IModel<List<T>> getReadOnlyListModelFromSetModel(final IModel<Set<T>> setModel, final Comparator<T> c, SerializablePredicate<T> filterPredicate) {
+        return new IModel<List<T>>() {
             private static final long serialVersionUID = 3706184421459839210L;
 
             @Override
@@ -106,14 +105,14 @@ public final class OnePagerUtil {
     }
     
     /**
-     * Returns an {@link AbstractReadOnlyModel} wrapping a list from a source ArrayList.
+     * Returns an {@link IModel} wrapping a list from a source ArrayList.
      * Useful to return a {@link ListView} compliant model out of a Hibernate Set 
      * @param <T> The type of object in the set
      * @param list
      * @return the returned model
      */
-    public final static <T> AbstractReadOnlyModel<List<T>> getReadOnlyListModelFromArray(final ArrayList<T> list) {
-        return new AbstractReadOnlyModel<List<T>>() {
+    public final static <T> IModel<List<T>> getReadOnlyListModelFromArray(final ArrayList<T> list) {
+        return new IModel<List<T>>() {
             private static final long serialVersionUID = 3706184421459839210L;
 
             @Override
@@ -126,6 +125,15 @@ public final class OnePagerUtil {
     
     
     /**
+     * Returns the child at the given position. The position is not the id of the child: list items keep their id when
+     * an item before them is removed.
+     */
+    public static Component childAt(MarkupContainer container, int position) {
+        return container.stream().skip(position).findFirst()
+                .orElseThrow(() -> new IndexOutOfBoundsException("No child at position " + position));
+    }
+
+    /**
      * Cascade the {@link #switchFmVisible(AjaxRequestTarget)} to all children of this {@link AmpComponentPanel}
      * @param target
      */
@@ -134,7 +142,7 @@ public final class OnePagerUtil {
             //logger.info("Attempting cascadeFmVisible on "+c.getId());
             MarkupContainer m = (MarkupContainer) c;
             for (int i = 0; i < m.size(); i++) {
-                Component component = m.get(i);
+                Component component = childAt(m, i);
                 if(component instanceof AmpComponentPanel) {
                     FMUtil.changeFmVisible(component, visible);
                 }
@@ -151,7 +159,7 @@ public final class OnePagerUtil {
         if (c instanceof MarkupContainer){
             MarkupContainer m = (MarkupContainer) c;
             for (int i = 0; i < m.size(); i++) {
-                Component component = m.get(i);
+                Component component = childAt(m, i);
                 if(component instanceof AmpComponentPanel) {
                     FMUtil.changeFmEnabled(component, enabled);
                 }

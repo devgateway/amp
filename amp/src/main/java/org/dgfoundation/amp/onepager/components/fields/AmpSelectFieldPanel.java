@@ -4,12 +4,12 @@
  */
 package org.dgfoundation.amp.onepager.components.fields;
 
+import org.apache.wicket.model.Model;
 import org.apache.wicket.markup.html.form.AbstractChoice;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.IChoiceRenderer;
 import org.apache.wicket.markup.html.form.ListMultipleChoice;
 import org.apache.wicket.model.IModel;
-import org.apache.wicket.model.util.WildcardListModel;
 import org.dgfoundation.amp.onepager.models.AmpMultiValueDropDownChoiceModel;
 
 import java.util.Collection;
@@ -56,15 +56,6 @@ public class AmpSelectFieldPanel<T> extends AmpFieldPanel<T> {
                 return dropDownChoiceIsDisabled(object, index, selected);
             };
             
-            @Override
-            protected boolean wantOnSelectionChangedNotifications() {
-                return AmpSelectFieldPanel.this.wantOnSelectionChangedNotifications();
-            };
-            
-            @Override
-            protected void onSelectionChanged(T newSelection) {
-                AmpSelectFieldPanel.this.onSelectionChanged(newSelection);
-            };
         }.setNullValid(nullValid);
         choiceContainer.setOutputMarkupId(true);
         addFormComponent(choiceContainer);
@@ -86,14 +77,14 @@ public class AmpSelectFieldPanel<T> extends AmpFieldPanel<T> {
     public AmpSelectFieldPanel(String id, IModel<T> model,
             List<? extends T> choicesList, String fmName, boolean hideLabel,
             boolean nullValid, IChoiceRenderer<? super T> renderer) {
-        this(id, model, new WildcardListModel<T>(choicesList), fmName,
+        this(id, model, (IModel<List<? extends T>>) (IModel) Model.ofList(choicesList), fmName,
                 hideLabel, nullValid, renderer);
     }
     
     public AmpSelectFieldPanel(String id, IModel<T> model,
             List<? extends T> choicesList, String fmName, boolean hideLabel,
             boolean nullValid, IChoiceRenderer<? super T> renderer,boolean hideNewLine) {
-        this(id, model, new WildcardListModel<T>(choicesList), fmName,
+        this(id, model, (IModel<List<? extends T>>) (IModel) Model.ofList(choicesList), fmName,
                 hideLabel, nullValid, renderer,hideNewLine);
     }
 
@@ -126,7 +117,7 @@ public class AmpSelectFieldPanel<T> extends AmpFieldPanel<T> {
             List<? extends T> choicesList, String fmName, boolean hideLabel,
             boolean isMultiSelect, boolean nullValid,
             IChoiceRenderer<? super T> renderer) {
-        this(id, model, new WildcardListModel<T>(choicesList), fmName,
+        this(id, model, (IModel<List<? extends T>>) (IModel) Model.ofList(choicesList), fmName,
                 hideLabel, isMultiSelect, nullValid, renderer);
     }
 

@@ -1,12 +1,12 @@
 package org.dgfoundation.amp.onepager.helper;
 
+import java.time.Instant;
 import org.apache.log4j.Logger;
 import org.apache.wicket.markup.html.form.upload.FileUpload;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.util.lang.Bytes;
 import org.apache.wicket.util.resource.IResourceStream;
 import org.apache.wicket.util.resource.ResourceStreamNotFoundException;
-import org.apache.wicket.util.time.Time;
 import org.dgfoundation.amp.onepager.AmpAuthWebSession;
 import org.dgfoundation.amp.onepager.util.SessionUtil;
 import org.digijava.module.contentrepository.helper.CrConstants;
@@ -26,20 +26,20 @@ public class DownloadResourceStream<T extends ObjectReferringDocument> implement
 
     private String contentType;
     private transient Locale locale;
-    private FileUpload file;
+    private TemporaryDocument newDocument;
     private boolean newResource;
     private IModel<T> doc;
     private String fileName;
     private transient InputStream fileData;
     private Bytes fileSize;
 
-    public DownloadResourceStream(FileUpload f, String fileName) {
-        this(f);
+    public DownloadResourceStream(TemporaryDocument newDocument, String fileName) {
+        this(newDocument);
         this.fileName = fileName;
     }
 
-    public DownloadResourceStream(FileUpload f) {
-        this.file = f;
+    public DownloadResourceStream(TemporaryDocument newDocument) {
+        this.newDocument = newDocument;
         this.newResource = true;
     }
 
@@ -59,6 +59,7 @@ public class DownloadResourceStream<T extends ObjectReferringDocument> implement
         //Singleton
         if (true || contentType == null) {
             if (newResource) {
+                FileUpload file = newDocument.getFile();
                 contentType = file.getContentType();
                 fileSize = Bytes.bytes(file.getSize());
                 fileName = file.getClientFileName();
@@ -89,7 +90,7 @@ public class DownloadResourceStream<T extends ObjectReferringDocument> implement
     }
 
     @Override
-    public Time lastModifiedTime() {
+    public Instant lastModifiedTime() {
         return null;
     }
 
